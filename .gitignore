@@ -1,0 +1,21 @@
+# Raw data files — never commit (immutable, live on shared drive)
+data/raw/*.xlsx
+data/raw/*.xls
+data/processed/*
+data/raw/*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environments / OS junk
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Scratch / ad-hoc verification, not part of the pipeline
+99_Scratch/

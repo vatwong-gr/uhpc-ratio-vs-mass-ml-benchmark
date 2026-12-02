@@ -1,0 +1,373 @@
+{
+  "created": "2026-10-27T22:56:08",
+  "purpose": "R2 Part 4 (protocol c)",
+  "protocol_sha256": "28a0c5e30a7556ef9df11a44c9a17a38262d9fabdcb4ea30760a4585014022df",
+  "patch_sha256": "376d64f991aeb4681b964f5744ea6bddeb88deb076a55ec86550de2c8d335314",
+  "corrections": {
+    "C0_C1_C4_C5": "load time, scripts/data_prep.py (R2_CORRECTIONS = True)",
+    "rows_removed": {
+      "V1_fc": [
+        "V1_CS_0173",
+        "V1_CS_0174",
+        "V1_CS_0175",
+        "V1_CS_0176",
+        "V1_CS_0177"
+      ],
+      "V1_ff": [],
+      "TierB_Marani": [],
+      "TierBFS_Malik_C4": [
+        "0.1SF + W0.23 + PE__0227",
+        "0.2SF + W0.23 + PE__0228",
+        "0.3SF + W0.23 + PE__0229",
+        "0.4SF + W0.23 + PE__0230",
+        "0.4SF + PE__0231",
+        "0.4SF + W0.19 + PE__0232",
+        "0.4SF + W0.17 + PE__0233",
+        "0.4SF + W0.15 + PE__0234"
+      ],
+      "TierBFS_Malik": [
+        "A20S25P1.2__0107",
+        "B20S25P1.2__0110",
+        "C20S25P1.2__0113"
+      ],
+      "TierC_MSU_fc": [],
+      "TierC_MSU_ff": []
+    },
+    "C6": {
+      "rule": "Tier C target = mean of all specimens tested at 28 days, rounded half-up to 2 decimals, no specimen excluded (column mean_mpa_C6)",
+      "file": "tierC_targets_C6.csv",
+      "sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    }
+  },
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "size_configs": [
+    "FULL",
+    "NO_SIZE"
+  ],
+  "split_modes": [
+    "group",
+    "random"
+  ],
+  "xgboost_n_jobs": 4,
+  "cpu_threads": 16,
+  "grid_edge": {
+    "min_folds": 3,
+    "extensions": [
+      {
+        "algorithm": "MLP",
+        "param": "model__regressor__alpha",
+        "side": "high",
+        "edge": 0.1,
+        "added": 1.0
+      },
+      {
+        "algorithm": "SVR",
+        "param": "model__regressor__gamma",
+        "side": "high",
+        "edge": 0.1,
+        "added": 1.0
+      }
+    ],
+    "grids_before": {
+      "SVR": {
+        "model__regressor__C": [
+          0.1,
+          1,
+          10,
+          100,
+          1000
+        ],
+        "model__regressor__epsilon": [
+          0.01,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "model__regressor__gamma": [
+          "scale",
+          0.01,
+          0.1
+        ]
+      },
+      "MLP": {
+        "model__regressor__hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "model__regressor__alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1
+        ],
+        "model__regressor__learning_rate_init": [
+          0.001,
+          0.01
+        ]
+      }
+    },
+    "grids_after": {
+      "SVR": {
+        "model__regressor__C": [
+          0.1,
+          1,
+          10,
+          100,
+          1000
+        ],
+        "model__regressor__epsilon": [
+          0.01,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "model__regressor__gamma": [
+          "scale",
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "MLP": {
+        "model__regressor__hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "model__regressor__alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "model__regressor__learning_rate_init": [
+          0.001,
+          0.01
+        ]
+      }
+    }
+  },
+  "final_grids": {
+    "Ridge": {
+      "model__alpha": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    },
+    "ElasticNet": {
+      "model__alpha": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "model__l1_ratio": [
+        0.2,
+        0.5,
+        0.8
+      ]
+    },
+    "SVR": {
+      "model__regressor__C": [
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ],
+      "model__regressor__epsilon": [
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.5
+      ],
+      "model__regressor__gamma": [
+        "scale",
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "RandomForest": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    },
+    "ExtraTrees": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    },
+    "MLP": {
+      "model__regressor__hidden_layer_sizes": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "model__regressor__alpha": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "model__regressor__learning_rate_init": [
+        0.001,
+        0.01
+      ]
+    },
+    "XGBoost": {
+      "model__max_depth": [
+        3,
+        5,
+        7
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__subsample": [
+        0.8,
+        1.0
+      ],
+      "model__reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "LightGBM": {
+      "model__max_depth": [
+        3,
+        5,
+        -1
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__num_leaves": [
+        15,
+        31
+      ],
+      "model__reg_lambda": [
+        0.0,
+        5.0
+      ]
+    },
+    "CatBoost": {
+      "model__depth": [
+        4,
+        6,
+        8
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__l2_leaf_reg": [
+        1,
+        5
+      ]
+    }
+  },
+  "conformal": {
+    "base": "CatBoost",
+    "alpha": 0.1,
+    "calib_size": 0.25,
+    "tuning": "inner GroupKFold(3) on the 75 % proper-training part only",
+    "mondrian": false
+  },
+  "shap": {
+    "base": "CatBoost",
+    "tuned_on": "full training set (FULL)",
+    "best_params": {
+      "fc": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+      "ff": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}"
+    }
+  },
+  "figures": [
+    "leaderboard_fc.pdf",
+    "optimism_gap_fc.pdf",
+    "size_ablation_fc.pdf",
+    "parity_fc.pdf",
+    "coverage_fc.pdf",
+    "interval_width_fc.pdf",
+    "msu_fc.pdf",
+    "intervals_fc.pdf",
+    "leaderboard_ff.pdf",
+    "optimism_gap_ff.pdf",
+    "size_ablation_ff.pdf",
+    "parity_fs_ff.pdf",
+    "coverage_ff.pdf",
+    "interval_width_ff.pdf",
+    "msu_ff.pdf",
+    "intervals_ff.pdf",
+    "ood_ff.pdf",
+    "shap_2panel.pdf",
+    "sens_mor_ff.pdf"
+  ],
+  "minutes_total": 29.0,
+  "mock_estimate_hours": null,
+  "git": {
+    "commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
