@@ -60,7 +60,7 @@ R2_DROPPED = {}                            # row_ids removed by C4 / C5 in the l
 # C6 (Tier C targets only): mean of all specimens tested at 28 days, half-up to
 # 2 decimals, no specimen excluded (KUCSC, from Dr Krit's specimen-level data).
 C6_FILE = "tierC_targets_C6.csv"
-C6_SHA256 = "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+C6_SHA256 = "ee09e7ef089b8c4790f6a3487ccaca7572c5382ead222b229a2624d1f1abc9a3"
 C6_RULE = ("Tier C target = mean of all specimens tested at 28 days, rounded half-up "
            "to 2 decimals, no specimen excluded (column mean_mpa_C6)")
 
