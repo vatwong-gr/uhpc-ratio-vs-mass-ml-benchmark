@@ -1,0 +1,5 @@
+# Archived files are stored byte for byte on every platform, so that the SHA-256 values recorded
+# in the run folders stay true of a checkout.
+runs/** -text
+data/** -text
+analysis/output/** -text

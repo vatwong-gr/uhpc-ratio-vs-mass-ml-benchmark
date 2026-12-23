@@ -1,0 +1,2 @@
+A_mass: CatBoost
+B_ratio: CatBoost

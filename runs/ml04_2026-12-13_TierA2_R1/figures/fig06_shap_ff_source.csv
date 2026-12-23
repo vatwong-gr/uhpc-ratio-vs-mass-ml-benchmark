@@ -1,0 +1,31 @@
+feature,mean_abs_shap,target,arm,model,explainer,label
+num__quartz_powder_kg_m3,0.1704133614014215,ff,A_mass,CatBoost,TreeExplainer(exact),Quartz powder (kg/m³)
+num__sand_kg_m3,0.2340632092340277,ff,A_mass,CatBoost,TreeExplainer(exact),Sand (kg/m³)
+num__steel_fiber_dia_mm,0.2685952949819736,ff,A_mass,CatBoost,TreeExplainer(exact),Fibre diameter (mm)
+num__limestone_kg_m3,0.2944146746055086,ff,A_mass,CatBoost,TreeExplainer(exact),Limestone (kg/m³)
+num__steel_fiber_len_mm,0.311139194973065,ff,A_mass,CatBoost,TreeExplainer(exact),Fibre length (mm)
+num__superplasticizer_kg_m3,0.3874669024352401,ff,A_mass,CatBoost,TreeExplainer(exact),Superplasticiser (kg/m³)
+num__coarse_agg_kg_m3,0.4312180416814605,ff,A_mass,CatBoost,TreeExplainer(exact),Coarse aggregate (kg/m³)
+num__spec_width_mm,0.4400281679841631,ff,A_mass,CatBoost,TreeExplainer(exact),Specimen width (mm)
+num__spec_length_mm,0.5051747823825549,ff,A_mass,CatBoost,TreeExplainer(exact),Specimen length (mm)
+num__silica_fume_kg_m3,0.6158677355150394,ff,A_mass,CatBoost,TreeExplainer(exact),Silica fume (kg/m³)
+num__max_agg_size_mm,0.6584731498290484,ff,A_mass,CatBoost,TreeExplainer(exact),$d_{\max}$ (mm)
+num__cement_kg_m3,0.68537280620573,ff,A_mass,CatBoost,TreeExplainer(exact),Cement (kg/m³)
+num__water_kg_m3,0.7705454532100178,ff,A_mass,CatBoost,TreeExplainer(exact),Water (kg/m³)
+num__curing_days,1.925855032618465,ff,A_mass,CatBoost,TreeExplainer(exact),Curing age (d)
+num__steel_fiber_pct,2.7238924411284,ff,A_mass,CatBoost,TreeExplainer(exact),Steel fibre (vol.%)
+num__slag_to_cm_ratio,0.1547913666294315,ff,B_ratio,CatBoost,TreeExplainer(exact),SL/b
+num__nano_silica_to_cm_ratio,0.2212096208615831,ff,B_ratio,CatBoost,TreeExplainer(exact),nS/b
+num__fly_ash_to_cm_ratio,0.2430420447545994,ff,B_ratio,CatBoost,TreeExplainer(exact),FA/b
+num__silica_fume_to_cm_ratio,0.2674705267438069,ff,B_ratio,CatBoost,TreeExplainer(exact),SF/b
+cat__cement_strength_mpa_52.5,0.2971185062097172,ff,B_ratio,CatBoost,TreeExplainer(exact),Cement class 52.5 (indicator)
+num__cement_to_cm_ratio,0.3651701391374218,ff,B_ratio,CatBoost,TreeExplainer(exact),c/b
+num__limestone_to_cm_ratio,0.3760173209711466,ff,B_ratio,CatBoost,TreeExplainer(exact),LS/b
+num__sand_to_cm_ratio,0.5033786488041028,ff,B_ratio,CatBoost,TreeExplainer(exact),s/b
+num__fiber_aspect_ratio,0.723359379372365,ff,B_ratio,CatBoost,TreeExplainer(exact),$l_f/d_f$
+num__superplasticizer_to_cm_ratio,0.7325660829824562,ff,B_ratio,CatBoost,TreeExplainer(exact),SP/b
+num__water_to_cm_ratio,0.8190146747248125,ff,B_ratio,CatBoost,TreeExplainer(exact),w/b
+num__max_agg_size_mm,0.9190168557374012,ff,B_ratio,CatBoost,TreeExplainer(exact),$d_{\max}$ (mm)
+num__spec_size_mm,1.1496782938555148,ff,B_ratio,CatBoost,TreeExplainer(exact),Specimen size (mm)
+num__curing_days,2.04691807806616,ff,B_ratio,CatBoost,TreeExplainer(exact),Curing age (d)
+num__steel_fiber_vol_pct,2.601649969445264,ff,B_ratio,CatBoost,TreeExplainer(exact),$V_f$ (vol.%)

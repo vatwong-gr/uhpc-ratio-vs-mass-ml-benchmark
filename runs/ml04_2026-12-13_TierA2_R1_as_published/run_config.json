@@ -1,0 +1,124 @@
+{
+  "run_ml04": {
+    "created": "2026-12-14T17:51:37",
+    "command": "python -m scripts.run_ml04 --target both --as-published --outdir runs/ml04_2026-12-13_TierA2_R1_as_published",
+    "targets": [
+      "fc",
+      "ff"
+    ],
+    "tune": true,
+    "algorithms": [
+      "ExtraTrees",
+      "XGBoost",
+      "CatBoost",
+      "Stack"
+    ],
+    "split_modes": [
+      "group"
+    ],
+    "seed": 42,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "grids": {
+      "ExtraTrees": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "XGBoost": {
+        "model__max_depth": [
+          3,
+          5,
+          7
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__subsample": [
+          0.8,
+          1.0
+        ],
+        "model__reg_lambda": [
+          1.0,
+          5.0
+        ]
+      },
+      "CatBoost": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      }
+    },
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "grid_edge_rule": "not applied again",
+    "tuning": {
+      "search": "GridSearchCV over the grid of the algorithm (grids), scoring neg_root_mean_squared_error, refit on the rows tuned on",
+      "tuned_on": "the training rows of each outer fold",
+      "inner_split": {
+        "group": "GroupKFold(3) by mixture group, no shuffle"
+      },
+      "not_tuned": "Stack (evaluate.run_benchmark never searches it)",
+      "selected_parameters": "column best_params of armA_cv_metrics_<target>.csv and armB_cv_metrics_<target>.csv, one row per algorithm, split and outer fold"
+    },
+    "xgboost_n_jobs": 4,
+    "cpu_threads": 16,
+    "rows": {
+      "fc": 618,
+      "ff": 316
+    },
+    "mixture_groups": {
+      "fc": 199,
+      "ff": 137
+    },
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "minutes_total": 7.1
+  },
+  "r2_corrections": true,
+  "v1_as_published": true,
+  "as_published_algorithms": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees",
+    "Stack"
+  ],
+  "as_published_splits": [
+    "group"
+  ],
+  "arm_B_aggregate_rule": "sand_to_cm_ratio = (sand_kg_m3 + coarse_agg_kg_m3) / cm",
+  "v3_screen_tolerance": 0.0001,
+  "v3_screen": null,
+  "c6_targets_file": "tierC_targets_C6.csv",
+  "c6_targets_sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+}

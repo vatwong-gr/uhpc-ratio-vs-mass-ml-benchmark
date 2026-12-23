@@ -1,0 +1,25 @@
+target,arm,model,outer_fold,best_params,n_proper,n_calib,q,n_calib_FA_zero,q_FA_zero,q_is_pooled_FA_zero,n_calib_FA_low,q_FA_low,q_is_pooled_FA_low,n_calib_FA_high,q_FA_high,q_is_pooled_FA_high
+fc,A_mass,CV_indomain,0.0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",355,135,17.80776424449256,117,18.35451456892625,False,10,17.80776424449256,True,8,17.80776424449256,True
+fc,A_mass,CV_indomain,1.0,"{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",352,138,19.199144010983414,117,17.386060923724813,False,9,19.199144010983414,True,12,19.199144010983414,True
+fc,A_mass,CV_indomain,2.0,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",351,139,17.62021682523931,122,14.118241527505035,False,9,17.62021682523931,True,8,17.62021682523931,True
+fc,A_mass,CV_indomain,3.0,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",358,133,14.745940668520745,124,15.231140519337458,False,9,14.745940668520745,True,0,14.745940668520745,True
+fc,A_mass,CV_indomain,4.0,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",355,136,20.5591010639463,127,21.327742174891625,False,9,20.5591010639463,True,0,20.5591010639463,True
+fc,A_mass,external,,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",452,161,17.655233424027088,149,18.483732763564888,False,12,17.655233424027088,True,0,17.655233424027088,True
+fc,B_ratio,CV_indomain,0.0,"{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",355,135,16.98413472043448,117,15.805030756283088,False,10,16.98413472043448,True,8,16.98413472043448,True
+fc,B_ratio,CV_indomain,1.0,"{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",352,138,16.74023075937533,117,16.740075273031948,False,9,16.74023075937533,True,12,16.74023075937533,True
+fc,B_ratio,CV_indomain,2.0,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",351,139,18.231621276629667,122,17.343746311078633,False,9,18.231621276629667,True,8,18.231621276629667,True
+fc,B_ratio,CV_indomain,3.0,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",358,133,16.81428469529348,124,16.851687975045806,False,9,16.81428469529348,True,0,16.81428469529348,True
+fc,B_ratio,CV_indomain,4.0,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",355,136,17.357703614179812,127,18.16084327192749,False,9,17.357703614179812,True,0,17.357703614179812,True
+fc,B_ratio,external,,"{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",452,161,15.477782256880829,149,15.477782256880829,False,12,15.477782256880829,True,0,15.477782256880829,True
+ff,A_mass,CV_indomain,0.0,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",179,73,6.327348916757888,55,6.947701497987781,False,18,6.327348916757888,True,0,6.327348916757888,True
+ff,A_mass,CV_indomain,1.0,"{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",188,65,5.9910837355501485,50,5.508788838597528,False,15,5.9910837355501485,True,0,5.9910837355501485,True
+ff,A_mass,CV_indomain,2.0,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",186,67,6.0139654541326415,55,6.00707277329818,False,12,6.0139654541326415,True,0,6.0139654541326415,True
+ff,A_mass,CV_indomain,3.0,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",176,77,5.526028025227967,66,5.526028025227967,False,11,5.526028025227967,True,0,5.526028025227967,True
+ff,A_mass,CV_indomain,4.0,"{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",188,65,6.408065405915346,56,7.164833354278461,False,9,6.408065405915346,True,0,6.408065405915346,True
+ff,A_mass,external,,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",235,81,6.375060632817039,70,6.431860501160962,False,11,6.375060632817039,True,0,6.375060632817039,True
+ff,B_ratio,CV_indomain,0.0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",179,73,5.175956931578856,55,5.175956931578856,False,18,5.175956931578856,True,0,5.175956931578856,True
+ff,B_ratio,CV_indomain,1.0,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",188,65,6.605935687262971,50,6.204879209503003,False,15,6.605935687262971,True,0,6.605935687262971,True
+ff,B_ratio,CV_indomain,2.0,"{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",186,67,5.539973514310038,55,5.490390503621507,False,12,5.539973514310038,True,0,5.539973514310038,True
+ff,B_ratio,CV_indomain,3.0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",176,77,5.92805492641196,66,5.75850725554497,False,11,5.92805492641196,True,0,5.92805492641196,True
+ff,B_ratio,CV_indomain,4.0,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",188,65,5.952202942035491,56,7.206980764769066,False,9,5.952202942035491,True,0,5.952202942035491,True
+ff,B_ratio,external,,"{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",235,81,7.499830504249323,70,4.524575830077271,False,11,7.499830504249323,True,0,7.499830504249323,True

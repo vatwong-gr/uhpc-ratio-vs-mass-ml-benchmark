@@ -1,0 +1,13 @@
+target,arm,algorithm,tier,band,n,coverage,mean_width,median_width,used_pooled_fallback,band_label
+fc,A_mass,CatBoost,CV_indomain,FA_high,20,0.65,40.0176674001111,41.1182021278926,True,> 0.30
+fc,A_mass,CatBoost,CV_indomain,FA_low,60,0.9666666666666668,35.825323565249136,35.61552848898512,True,"(0, 0.30]"
+fc,A_mass,CatBoost,CV_indomain,FA_zero,533,0.9080675422138836,34.336949959750804,34.772121847449625,False,0
+fc,B_ratio,CatBoost,CV_indomain,FA_high,20,0.6,34.56597967086149,34.715407228359624,True,> 0.30
+fc,B_ratio,CatBoost,CV_indomain,FA_low,60,0.9666666666666668,34.593538449137064,33.968269440868966,True,"(0, 0.30]"
+fc,B_ratio,CatBoost,CV_indomain,FA_zero,533,0.8930581613508443,33.90933916771127,33.70337595009161,False,0
+ff,A_mass,CatBoost,CV_indomain,FA_high,4,0.75,12.816130811830693,12.81613081183069,True,> 0.30
+ff,A_mass,CatBoost,CV_indomain,FA_low,56,0.8571428571428571,12.095945122077136,12.027930908265285,True,"(0, 0.30]"
+ff,A_mass,CatBoost,CV_indomain,FA_zero,256,0.9453125,12.431618517545692,12.01414554659636,False,0
+ff,B_ratio,CatBoost,CV_indomain,FA_high,4,0.0,11.904405884070982,11.904405884070982,True,> 0.30
+ff,B_ratio,CatBoost,CV_indomain,FA_low,56,0.875,11.823454065202084,11.85610985282392,True,"(0, 0.30]"
+ff,B_ratio,CatBoost,CV_indomain,FA_zero,256,0.92578125,11.812420991031493,11.51701451108994,False,0

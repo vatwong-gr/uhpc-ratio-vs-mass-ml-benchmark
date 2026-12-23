@@ -1,0 +1,292 @@
+{
+  "created": "2026-12-11T12:55:54",
+  "purpose": "ML04 input matrices for KUCSC's cell-by-cell check, no model fitted",
+  "corrections": "C1 and C5 (V1) and C6 (MSU targets) at load time",
+  "r2_corrections": true,
+  "v1_as_published": false,
+  "as_published_algorithms": null,
+  "as_published_splits": null,
+  "arm_B_aggregate_rule": "sand_to_cm_ratio = (sand_kg_m3 + coarse_agg_kg_m3) / cm",
+  "v3_screen_tolerance": 0.0001,
+  "v3_screen": {
+    "rows_per_rule": {
+      "R-dup": 118,
+      "R-C2twin": 1,
+      "R-fibre": 25,
+      "R-MK": 26,
+      "R-family": 7,
+      "headline": 202
+    },
+    "family_rule_columns": [
+      "cement_to_cm_ratio",
+      "cement_strength_mpa",
+      "fly_ash_to_cm_ratio",
+      "slag_to_cm_ratio",
+      "silica_fume_to_cm_ratio",
+      "metakaolin_to_cm_ratio",
+      "nano_silica_to_cm_ratio",
+      "limestone_to_cm_ratio",
+      "quartz_powder_to_cm_ratio",
+      "sand_to_cm_ratio",
+      "max_agg_size_mm",
+      "water_to_cm_ratio",
+      "superplasticizer_to_cm_ratio",
+      "spec_size_mm"
+    ],
+    "smallest_nonzero_training_fibre": 0.5,
+    "missing_ratio_cells": {
+      "v1_training": 0,
+      "v1_removed_by_c5": 0,
+      "v3": 0
+    }
+  },
+  "c6_targets_file": "tierC_targets_C6.csv",
+  "c6_targets_sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f",
+  "v3_screen_excluded_rows": {
+    "R-C2twin": [
+      [
+        "V3_CS_0040",
+        "V1_CS_0173"
+      ]
+    ],
+    "R-fibre": [
+      [
+        "V3_CS_0155",
+        0.02,
+        65.0
+      ],
+      [
+        "V3_CS_0164",
+        0.006636564,
+        65.0
+      ],
+      [
+        "V3_CS_0165",
+        0.013273128,
+        65.0
+      ],
+      [
+        "V3_CS_0166",
+        0.019909692,
+        65.0
+      ],
+      [
+        "V3_CS_0168",
+        0.006639026,
+        65.0
+      ],
+      [
+        "V3_CS_0169",
+        0.013283179,
+        65.0
+      ],
+      [
+        "V3_CS_0170",
+        0.019932462,
+        65.0
+      ],
+      [
+        "V3_CS_0172",
+        0.006736462,
+        65.0
+      ],
+      [
+        "V3_CS_0173",
+        0.013472923,
+        65.0
+      ],
+      [
+        "V3_CS_0174",
+        0.020209385,
+        65.0
+      ],
+      [
+        "V3_CS_0176",
+        0.006583,
+        65.0
+      ],
+      [
+        "V3_CS_0177",
+        0.013166,
+        65.0
+      ],
+      [
+        "V3_CS_0178",
+        0.019749,
+        65.0
+      ],
+      [
+        "V3_CS_0179",
+        0.020128205,
+        65.0
+      ],
+      [
+        "V3_CS_0180",
+        0.020128205,
+        65.0
+      ],
+      [
+        "V3_CS_0183",
+        0.006128205,
+        65.0
+      ],
+      [
+        "V3_CS_0185",
+        0.006128205,
+        65.0
+      ],
+      [
+        "V3_CS_0186",
+        0.006128205,
+        65.0
+      ],
+      [
+        "V3_CS_0187",
+        0.02,
+        65.0
+      ],
+      [
+        "V3_CS_0188",
+        0.055128205,
+        65.0
+      ],
+      [
+        "V3_CS_0195",
+        0.002564103,
+        65.0
+      ],
+      [
+        "V3_CS_0197",
+        0.06025641,
+        65.0
+      ],
+      [
+        "V3_CS_0198",
+        0.020128205,
+        65.0
+      ],
+      [
+        "V3_CS_0202",
+        0.001615385,
+        65.0
+      ],
+      [
+        "V3_CS_0203",
+        0.001044872,
+        65.0
+      ]
+    ]
+  },
+  "v3_screen_family_rows": [
+    [
+      "V3_CS_0233",
+      "V1_CS_0078"
+    ],
+    [
+      "V3_CS_0234",
+      "V1_CS_0512"
+    ],
+    [
+      "V3_CS_0235",
+      "V1_CS_0513"
+    ],
+    [
+      "V3_CS_0236",
+      "V1_CS_0514"
+    ],
+    [
+      "V3_CS_0237",
+      "V1_CS_0516"
+    ],
+    [
+      "V3_CS_0238",
+      "V1_CS_0517"
+    ],
+    [
+      "V3_CS_0239",
+      "V1_CS_0518"
+    ]
+  ],
+  "rows_removed": {
+    "V1_fc": [
+      "V1_CS_0173",
+      "V1_CS_0174",
+      "V1_CS_0175",
+      "V1_CS_0176",
+      "V1_CS_0177"
+    ],
+    "V1_ff": [],
+    "TierC_MSU_fc": [],
+    "TierC_MSU_ff": []
+  },
+  "mixture_groups": {
+    "fc": 198,
+    "ff": 137
+  },
+  "rows_per_file": {
+    "ArmA_V1_fc": 613,
+    "ArmA_V1_ff": 316,
+    "ArmB_V1_fc": 613,
+    "ArmB_V1_ff": 316,
+    "V3_screen_all379": 379,
+    "V3_headline": 202,
+    "V3_metakaolin": 26,
+    "ArmA_MSU_fc_grade42.5": 11,
+    "ArmA_MSU_fc_grade52.5": 11,
+    "ArmA_MSU_ff_grade42.5": 11,
+    "ArmA_MSU_ff_grade52.5": 11,
+    "ArmB_MSU_fc_grade42.5": 11,
+    "ArmB_MSU_fc_grade52.5": 11,
+    "ArmB_MSU_ff_grade42.5": 11,
+    "ArmB_MSU_ff_grade52.5": 11
+  },
+  "nan_cells_per_file": {
+    "ArmA_V1_fc": 0,
+    "ArmA_V1_ff": 0,
+    "ArmB_V1_fc": 0,
+    "ArmB_V1_ff": 0,
+    "V3_screen_all379": 0,
+    "V3_headline": 0,
+    "V3_metakaolin": 0,
+    "ArmA_MSU_fc_grade42.5": 0,
+    "ArmA_MSU_fc_grade52.5": 0,
+    "ArmA_MSU_ff_grade42.5": 0,
+    "ArmA_MSU_ff_grade52.5": 0,
+    "ArmB_MSU_fc_grade42.5": 0,
+    "ArmB_MSU_fc_grade52.5": 0,
+    "ArmB_MSU_ff_grade42.5": 0,
+    "ArmB_MSU_ff_grade52.5": 0
+  },
+  "ratiokey_folds": {
+    "file": "V1_ratiokey_folds.csv",
+    "sha256": "e87a465e3d655187b9569847b7aa6fd4cf4889ceda375f56a3aa883bc0834311",
+    "rows": 1858,
+    "columns": [
+      "target",
+      "split_mode",
+      "row_id",
+      "group_id",
+      "outer_fold",
+      "ratio_group_id"
+    ],
+    "line_ends": "LF",
+    "key": "the 16 ratio columns of Arm B rounded to 4 decimals, curing age not in the key",
+    "ratio_groups": {
+      "fc": 169,
+      "ff": 131
+    }
+  },
+  "input_sha256": {
+    "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+    "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+    "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+    "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+  },
+  "allow_dirty": false,
+  "git": {
+    "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+    "branch": "ml04-r1",
+    "dirty": false,
+    "uncommitted": []
+  }
+}

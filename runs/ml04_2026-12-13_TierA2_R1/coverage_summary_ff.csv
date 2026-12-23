@@ -1,0 +1,9 @@
+target,arm,algorithm,tier,band,n,coverage,mean_width,median_width,used_pooled_fallback
+ff,A_mass,CatBoost,CV_indomain,OVERALL,316,0.9272151898734177,12.376999337263733,12.01414554659636,
+ff,A_mass,CatBoost,CV_indomain,FA_high,4,0.75,12.816130811830691,12.81613081183069,True
+ff,A_mass,CatBoost,CV_indomain,FA_low,56,0.8571428571428571,12.095945122077135,12.027930908265283,True
+ff,A_mass,CatBoost,CV_indomain,FA_zero,256,0.9453125,12.431618517545692,12.01414554659636,False
+ff,B_ratio,CatBoost,CV_indomain,OVERALL,316,0.9050632911392406,11.815540585100194,11.51701451108994,
+ff,B_ratio,CatBoost,CV_indomain,FA_high,4,0.0,11.904405884070982,11.904405884070982,True
+ff,B_ratio,CatBoost,CV_indomain,FA_low,56,0.875,11.823454065202084,11.85610985282392,True
+ff,B_ratio,CatBoost,CV_indomain,FA_zero,256,0.92578125,11.812420991031491,11.51701451108994,False

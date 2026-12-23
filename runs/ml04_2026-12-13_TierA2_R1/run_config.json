@@ -1,0 +1,1782 @@
+{
+  "run_ml04": {
+    "created": "2026-12-13T15:09:46",
+    "command": "python -m scripts.run_ml04 --target both --outdir runs/ml04_2026-12-13_TierA2_R1",
+    "targets": [
+      "fc",
+      "ff"
+    ],
+    "tune": true,
+    "algorithms": [
+      "Ridge",
+      "ElasticNet",
+      "SVR",
+      "RandomForest",
+      "ExtraTrees",
+      "MLP",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "Stack"
+    ],
+    "split_modes": [
+      "group",
+      "random"
+    ],
+    "seed": 42,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "grids": {
+      "Ridge": {
+        "model__alpha": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ]
+      },
+      "ElasticNet": {
+        "model__alpha": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "model__l1_ratio": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      },
+      "SVR": {
+        "model__regressor__C": [
+          0.1,
+          1,
+          10,
+          100,
+          1000
+        ],
+        "model__regressor__epsilon": [
+          0.01,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "model__regressor__gamma": [
+          "scale",
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "RandomForest": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "ExtraTrees": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "MLP": {
+        "model__regressor__hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "model__regressor__alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "model__regressor__learning_rate_init": [
+          0.001,
+          0.01
+        ]
+      },
+      "XGBoost": {
+        "model__max_depth": [
+          3,
+          5,
+          7
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__subsample": [
+          0.8,
+          1.0
+        ],
+        "model__reg_lambda": [
+          1.0,
+          5.0
+        ]
+      },
+      "LightGBM": {
+        "model__max_depth": [
+          3,
+          5,
+          -1
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__num_leaves": [
+          15,
+          31
+        ],
+        "model__reg_lambda": [
+          0.0,
+          5.0
+        ]
+      },
+      "CatBoost": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      }
+    },
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "grid_edge_rule": "not applied again",
+    "tuning": {
+      "search": "GridSearchCV over the grid of the algorithm (grids), scoring neg_root_mean_squared_error, refit on the rows tuned on",
+      "tuned_on": "the training rows of each outer fold",
+      "inner_split": {
+        "group": "GroupKFold(3) by mixture group, no shuffle",
+        "random": "KFold(3, shuffle=True, random_state=42), rows not grouped"
+      },
+      "not_tuned": "Stack (evaluate.run_benchmark never searches it)",
+      "selected_parameters": "column best_params of armA_cv_metrics_<target>.csv and armB_cv_metrics_<target>.csv, one row per algorithm, split and outer fold"
+    },
+    "xgboost_n_jobs": 4,
+    "cpu_threads": 16,
+    "rows": {
+      "fc": 613,
+      "ff": 316
+    },
+    "mixture_groups": {
+      "fc": 198,
+      "ff": 137
+    },
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "minutes_total": 33.8
+  },
+  "r2_corrections": true,
+  "v1_as_published": false,
+  "as_published_algorithms": null,
+  "as_published_splits": null,
+  "arm_B_aggregate_rule": "sand_to_cm_ratio = (sand_kg_m3 + coarse_agg_kg_m3) / cm",
+  "v3_screen_tolerance": 0.0001,
+  "v3_screen": {
+    "rows_per_rule": {
+      "R-dup": 118,
+      "R-C2twin": 1,
+      "R-fibre": 25,
+      "R-MK": 26,
+      "R-family": 7,
+      "headline": 202
+    },
+    "family_rule_columns": [
+      "cement_to_cm_ratio",
+      "cement_strength_mpa",
+      "fly_ash_to_cm_ratio",
+      "slag_to_cm_ratio",
+      "silica_fume_to_cm_ratio",
+      "metakaolin_to_cm_ratio",
+      "nano_silica_to_cm_ratio",
+      "limestone_to_cm_ratio",
+      "quartz_powder_to_cm_ratio",
+      "sand_to_cm_ratio",
+      "max_agg_size_mm",
+      "water_to_cm_ratio",
+      "superplasticizer_to_cm_ratio",
+      "spec_size_mm"
+    ],
+    "smallest_nonzero_training_fibre": 0.5,
+    "missing_ratio_cells": {
+      "v1_training": 0,
+      "v1_removed_by_c5": 0,
+      "v3": 0
+    }
+  },
+  "c6_targets_file": "tierC_targets_C6.csv",
+  "c6_targets_sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f",
+  "ml04_finalize": {
+    "created": "2026-12-13T15:43:39",
+    "command": "python -m scripts.ml04_finalize runs/ml04_2026-12-13_TierA2_R1",
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "conformal": {
+      "base": "CatBoost",
+      "random_state": 42,
+      "method": "split_conformal_mondrian",
+      "mondrian": true,
+      "band_variable": "FA/cm = fly ash / cm (fly_ash_kg_m3 over ml04_ratios.compute_binder for V1 and MSU rows, fly_ash_to_cm_ratio for V3 rows)",
+      "band_decimals": 3,
+      "band_rounding": "FA/cm is rounded to 3 decimals before the band is assigned (ml04_features.fa_cm_band, the one rule of a run); the bands are those of the rounded value",
+      "band_edges": [
+        0.0,
+        0.3
+      ],
+      "bands": {
+        "FA_zero": "FA/cm = 0",
+        "FA_low": "0 < FA/cm <= 0.3",
+        "FA_high": "FA/cm > 0.3"
+      },
+      "min_calib_per_band": 20,
+      "band_rule": "a band with at least 20 calibration rows has the quantile of its own residuals, any other band the pooled quantile; a row of a band without a calibration row takes the pooled quantile",
+      "band_step_check": "the calibration rows are predicted again for the bands; the pooled quantile of these residuals must be within band_q_tolerance of calibrated_model's q, which stays the pooled quantile in force",
+      "band_q_tolerance": 1e-09,
+      "alpha": 0.1,
+      "calib_size": 0.25,
+      "seed": 42,
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "tuning": "inner GroupKFold(3) on the 75 % proper-training part only",
+      "base_tuned": "on the proper-training part, as in ML01 R2 Part 4 (r2_conformal.calibrated_model); the band quantiles come from the residuals of that tuned model on the calibration part",
+      "grid": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      },
+      "models": "CV_indomain: one per arm, target and outer fold, from the fold's training rows; external: one per arm and target, from all training rows, for the MSU tier at both grades and (Arm B, fc) the V3 tiers. The rows are split 75/25 by mixture group: tuned and fitted on the 75 %, calibrated on the 25 %",
+      "fits_file": "conformal_fits.csv",
+      "residuals_file": "calibration_residuals.csv"
+    },
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "fits": [
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 0,
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 355,
+        "n_calib": 135,
+        "q": 17.80776424449256,
+        "n_calib_FA_zero": 117,
+        "q_FA_zero": 18.35451456892625,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 10,
+        "q_FA_low": 17.80776424449256,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 8,
+        "q_FA_high": 17.80776424449256,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 1,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 352,
+        "n_calib": 138,
+        "q": 19.199144010983414,
+        "n_calib_FA_zero": 117,
+        "q_FA_zero": 17.386060923724813,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 19.199144010983414,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 12,
+        "q_FA_high": 19.199144010983414,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 2,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 351,
+        "n_calib": 139,
+        "q": 17.62021682523931,
+        "n_calib_FA_zero": 122,
+        "q_FA_zero": 14.118241527505035,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 17.62021682523931,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 8,
+        "q_FA_high": 17.62021682523931,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 3,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 358,
+        "n_calib": 133,
+        "q": 14.745940668520745,
+        "n_calib_FA_zero": 124,
+        "q_FA_zero": 15.231140519337458,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 14.745940668520745,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 14.745940668520745,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 4,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 355,
+        "n_calib": 136,
+        "q": 20.5591010639463,
+        "n_calib_FA_zero": 127,
+        "q_FA_zero": 21.327742174891625,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 20.5591010639463,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 20.5591010639463,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "A_mass",
+        "model": "external",
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 452,
+        "n_calib": 161,
+        "q": 17.655233424027088,
+        "n_calib_FA_zero": 149,
+        "q_FA_zero": 18.483732763564888,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 12,
+        "q_FA_low": 17.655233424027088,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 17.655233424027088,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 0,
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 355,
+        "n_calib": 135,
+        "q": 16.98413472043448,
+        "n_calib_FA_zero": 117,
+        "q_FA_zero": 15.805030756283088,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 10,
+        "q_FA_low": 16.98413472043448,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 8,
+        "q_FA_high": 16.98413472043448,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 1,
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 352,
+        "n_calib": 138,
+        "q": 16.74023075937533,
+        "n_calib_FA_zero": 117,
+        "q_FA_zero": 16.740075273031948,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 16.74023075937533,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 12,
+        "q_FA_high": 16.74023075937533,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 2,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 351,
+        "n_calib": 139,
+        "q": 18.231621276629667,
+        "n_calib_FA_zero": 122,
+        "q_FA_zero": 17.343746311078633,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 18.231621276629667,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 8,
+        "q_FA_high": 18.231621276629667,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 3,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 358,
+        "n_calib": 133,
+        "q": 16.81428469529348,
+        "n_calib_FA_zero": 124,
+        "q_FA_zero": 16.851687975045806,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 16.81428469529348,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 16.81428469529348,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 4,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 355,
+        "n_calib": 136,
+        "q": 17.357703614179812,
+        "n_calib_FA_zero": 127,
+        "q_FA_zero": 18.16084327192749,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 17.357703614179812,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 17.357703614179812,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "fc",
+        "arm": "B_ratio",
+        "model": "external",
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 452,
+        "n_calib": 161,
+        "q": 15.477782256880829,
+        "n_calib_FA_zero": 149,
+        "q_FA_zero": 15.477782256880829,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 12,
+        "q_FA_low": 15.477782256880829,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 15.477782256880829,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 0,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 179,
+        "n_calib": 73,
+        "q": 6.327348916757888,
+        "n_calib_FA_zero": 55,
+        "q_FA_zero": 6.947701497987781,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 18,
+        "q_FA_low": 6.327348916757888,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 6.327348916757888,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 1,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",
+        "n_proper": 188,
+        "n_calib": 65,
+        "q": 5.9910837355501485,
+        "n_calib_FA_zero": 50,
+        "q_FA_zero": 5.508788838597528,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 15,
+        "q_FA_low": 5.9910837355501485,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.9910837355501485,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 2,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",
+        "n_proper": 186,
+        "n_calib": 67,
+        "q": 6.0139654541326415,
+        "n_calib_FA_zero": 55,
+        "q_FA_zero": 6.00707277329818,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 12,
+        "q_FA_low": 6.0139654541326415,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 6.0139654541326415,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 3,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 176,
+        "n_calib": 77,
+        "q": 5.526028025227967,
+        "n_calib_FA_zero": 66,
+        "q_FA_zero": 5.526028025227967,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 11,
+        "q_FA_low": 5.526028025227967,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.526028025227967,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "CV_indomain",
+        "outer_fold": 4,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.03}",
+        "n_proper": 188,
+        "n_calib": 65,
+        "q": 6.408065405915346,
+        "n_calib_FA_zero": 56,
+        "q_FA_zero": 7.164833354278461,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 6.408065405915346,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 6.408065405915346,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "A_mass",
+        "model": "external",
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 235,
+        "n_calib": 81,
+        "q": 6.375060632817039,
+        "n_calib_FA_zero": 70,
+        "q_FA_zero": 6.431860501160962,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 11,
+        "q_FA_low": 6.375060632817039,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 6.375060632817039,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 0,
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 179,
+        "n_calib": 73,
+        "q": 5.175956931578856,
+        "n_calib_FA_zero": 55,
+        "q_FA_zero": 5.175956931578856,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 18,
+        "q_FA_low": 5.175956931578856,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.175956931578856,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 1,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 188,
+        "n_calib": 65,
+        "q": 6.605935687262971,
+        "n_calib_FA_zero": 50,
+        "q_FA_zero": 6.204879209503003,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 15,
+        "q_FA_low": 6.605935687262971,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 6.605935687262971,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 2,
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 186,
+        "n_calib": 67,
+        "q": 5.539973514310038,
+        "n_calib_FA_zero": 55,
+        "q_FA_zero": 5.490390503621507,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 12,
+        "q_FA_low": 5.539973514310038,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.539973514310038,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 3,
+        "best_params": "{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "n_proper": 176,
+        "n_calib": 77,
+        "q": 5.92805492641196,
+        "n_calib_FA_zero": 66,
+        "q_FA_zero": 5.75850725554497,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 11,
+        "q_FA_low": 5.92805492641196,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.92805492641196,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "CV_indomain",
+        "outer_fold": 4,
+        "best_params": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",
+        "n_proper": 188,
+        "n_calib": 65,
+        "q": 5.952202942035491,
+        "n_calib_FA_zero": 56,
+        "q_FA_zero": 7.206980764769066,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 9,
+        "q_FA_low": 5.952202942035491,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 5.952202942035491,
+        "q_is_pooled_FA_high": true
+      },
+      {
+        "target": "ff",
+        "arm": "B_ratio",
+        "model": "external",
+        "best_params": "{'model__depth': 8, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",
+        "n_proper": 235,
+        "n_calib": 81,
+        "q": 7.499830504249323,
+        "n_calib_FA_zero": 70,
+        "q_FA_zero": 4.524575830077271,
+        "q_is_pooled_FA_zero": false,
+        "n_calib_FA_low": 11,
+        "q_FA_low": 7.499830504249323,
+        "q_is_pooled_FA_low": true,
+        "n_calib_FA_high": 0,
+        "q_FA_high": 7.499830504249323,
+        "q_is_pooled_FA_high": true
+      }
+    ],
+    "band_q_largest_difference": 0.0,
+    "part4_check": {
+      "file": "armA_part4_check.csv",
+      "reference_file": "runs/r2_part4/conformal_fits.csv",
+      "reference_models": {
+        "CV_indomain": "CV_FULL",
+        "external": "external_FULL"
+      },
+      "q_tolerance": 1e-09,
+      "reference_found": true,
+      "file_sha256": "0100bc9ff67b31f9eede7081ca6b526bc1473496333b4f7493c90caee60b96ae",
+      "reference_sha256": "2e2ed6fbe78b7825ca6873b2bc97842143ae98bbde07f2be566a3dc4bed3b244",
+      "rows_compared": 12,
+      "rows_equal": 12,
+      "reference_rows_without_counterpart": 0,
+      "all_equal": true,
+      "q_max_abs_difference": 0.0
+    }
+  },
+  "ml04_seeds": {
+    "created": "2026-12-13T17:13:16",
+    "command": "python -m scripts.ml04_seeds runs/ml04_2026-12-13_TierA2_R1",
+    "purpose": "the conformal step of ml04_finalize across 75/25 calibration-split seeds, for three base models, as ML01 R2 Part 5.2b (run_r2_part5_2b)",
+    "bases": [
+      "CatBoost",
+      "XGBoost",
+      "ExtraTrees"
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "headline": "CatBoost, seed 42 (ml04_finalize); the other bases and seeds are sensitivity runs",
+    "varied": "seed of the group-wise 75/25 proper-training / calibration split only",
+    "fixed": {
+      "outer_folds": "GroupKFold(5), no shuffle",
+      "inner_tuning": "GroupKFold(3) on the 75 % part",
+      "model_random_state": 42
+    },
+    "not_repeated": "the benchmark (run_ml04) and SHAP (ml04_shap)",
+    "grids": {
+      "CatBoost": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      },
+      "XGBoost": {
+        "model__max_depth": [
+          3,
+          5,
+          7
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__subsample": [
+          0.8,
+          1.0
+        ],
+        "model__reg_lambda": [
+          1.0,
+          5.0
+        ]
+      },
+      "ExtraTrees": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "conformal": {
+      "random_state": 42,
+      "method": "split_conformal_mondrian",
+      "mondrian": true,
+      "band_variable": "FA/cm = fly ash / cm (fly_ash_kg_m3 over ml04_ratios.compute_binder for V1 and MSU rows, fly_ash_to_cm_ratio for V3 rows)",
+      "band_decimals": 3,
+      "band_rounding": "FA/cm is rounded to 3 decimals before the band is assigned (ml04_features.fa_cm_band, the one rule of a run); the bands are those of the rounded value",
+      "band_edges": [
+        0.0,
+        0.3
+      ],
+      "bands": {
+        "FA_zero": "FA/cm = 0",
+        "FA_low": "0 < FA/cm <= 0.3",
+        "FA_high": "FA/cm > 0.3"
+      },
+      "min_calib_per_band": 20,
+      "band_rule": "a band with at least 20 calibration rows has the quantile of its own residuals, any other band the pooled quantile; a row of a band without a calibration row takes the pooled quantile",
+      "band_step_check": "the calibration rows are predicted again for the bands; the pooled quantile of these residuals must be within band_q_tolerance of calibrated_model's q, which stays the pooled quantile in force",
+      "band_q_tolerance": 1e-09,
+      "alpha": 0.1,
+      "calib_size": 0.25,
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "tuning": "inner GroupKFold(3) on the 75 % proper-training part only",
+      "base_tuned": "on the proper-training part, as in ML01 R2 Part 4 (r2_conformal.calibrated_model); the band quantiles come from the residuals of that tuned model on the calibration part",
+      "models": "CV_indomain: one per arm, target and outer fold, from the fold's training rows; external: one per arm and target, from all training rows, for the MSU tier at both grades and (Arm B, fc) the V3 tiers. The rows are split 75/25 by mixture group: tuned and fitted on the 75 %, calibrated on the 25 %",
+      "fits_file": "seeds_conformal_fits.csv"
+    },
+    "seed42_reference": {
+      "CatBoost": {
+        "intervals": [
+          "predictions_intervals_fc.csv",
+          "msu_predictions_fc.csv",
+          "predictions_intervals_ff.csv",
+          "msu_predictions_ff.csv",
+          "v3_crossdataset_predictions.csv"
+        ],
+        "fits": "conformal_fits.csv"
+      },
+      "XGBoost": "none inside ML04, which has no earlier run of this base: the step checks its seed 42 against nothing",
+      "ExtraTrees": "none inside ML04, which has no earlier run of this base: the step checks its seed 42 against nothing"
+    },
+    "files": {
+      "predictions_intervals": "seeds_predictions_intervals.csv",
+      "conformal_fits": "seeds_conformal_fits.csv",
+      "coverage_by_seed": "seeds_coverage_by_seed.csv",
+      "coverage_over_runs": "seeds_coverage_over_runs.csv",
+      "coverage_over_runs_by_base": "seeds_coverage_over_runs_by_base.csv",
+      "seed42_check": "seeds_seed42_check.csv",
+      "timings": "seeds_timings.csv",
+      "calibration_residuals": {
+        "CatBoost": "seeds_calibration_residuals_CatBoost.csv",
+        "XGBoost": "seeds_calibration_residuals_XGBoost.csv",
+        "ExtraTrees": "seeds_calibration_residuals_ExtraTrees.csv"
+      }
+    },
+    "estimators": "as models.get_algorithms builds them, with one setting changed in the seed step: ExtraTrees runs on one thread (n_jobs=1, the setting of ML01 R3 B3); XGBoost runs on xgboost_n_jobs threads",
+    "repeatability": "expected of every base in the seed step, not enforced: a fitted model predicts the same rows the same way at every call (so band_q_largest_difference is expected to be 0), and a second run of the seed step repeats the first. Enforced: the band step stops if its pooled quantile is off calibrated_model's q by more than conformal.band_q_tolerance, and the largest difference per base is recorded; between runs only CatBoost seed 42 is compared, with the headline (seed42_check)",
+    "xgboost_n_jobs": 4,
+    "cpu_threads": 16,
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "seed42_check": {
+      "base": "CatBoost",
+      "reference": [
+        "predictions_intervals_fc.csv",
+        "msu_predictions_fc.csv",
+        "predictions_intervals_ff.csv",
+        "msu_predictions_ff.csv",
+        "v3_crossdataset_predictions.csv"
+      ],
+      "reported_sets": 64,
+      "sets_equal": 64,
+      "headline_sets_without_counterpart": 0,
+      "reproduces_headline": true,
+      "fits": {
+        "file": "conformal_fits.csv",
+        "models": 24,
+        "same_models": true,
+        "enforced_equal": [
+          "best_params",
+          "n_proper",
+          "n_calib",
+          "n_calib_FA_zero",
+          "n_calib_FA_low",
+          "n_calib_FA_high",
+          "q_is_pooled_FA_zero",
+          "q_is_pooled_FA_low",
+          "q_is_pooled_FA_high"
+        ],
+        "enforced_within_tolerance": [
+          "q",
+          "q_FA_zero",
+          "q_FA_low",
+          "q_FA_high"
+        ],
+        "q_tolerance": 1e-09,
+        "reproduces_fits": true,
+        "models_equal_per_entry": {
+          "best_params": 24,
+          "n_proper": 24,
+          "n_calib": 24,
+          "q": 24,
+          "n_calib_FA_zero": 24,
+          "q_FA_zero": 24,
+          "q_is_pooled_FA_zero": 24,
+          "n_calib_FA_low": 24,
+          "q_FA_low": 24,
+          "q_is_pooled_FA_low": 24,
+          "n_calib_FA_high": 24,
+          "q_FA_high": 24,
+          "q_is_pooled_FA_high": 24
+        },
+        "all_equal": true,
+        "models_within_tolerance_per_entry": {
+          "q": 24,
+          "q_FA_zero": 24,
+          "q_FA_low": 24,
+          "q_FA_high": 24
+        },
+        "q_max_abs_difference": 0.0,
+        "band_q_max_abs_difference": 0.0
+      }
+    },
+    "seeds_done": {
+      "CatBoost": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "XGBoost": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "ExtraTrees": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    "band_q_largest_difference": {
+      "CatBoost": 0.0,
+      "XGBoost": 0.0,
+      "ExtraTrees": 0.0
+    },
+    "minutes_total": 65.8
+  },
+  "ml04_shap": {
+    "created": "2026-12-13T18:19:15",
+    "command": "python -m scripts.ml04_shap runs/ml04_2026-12-13_TierA2_R1",
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "shap": {
+      "base": "CatBoost",
+      "random_state": 42,
+      "tuned_on": "full training set",
+      "inner_folds": 3,
+      "tuning": "inner GroupKFold(3) over all training rows, refitted on all training rows",
+      "grid": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      }
+    },
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "best_params": {
+      "fc": {
+        "A_mass": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",
+        "B_ratio": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+      },
+      "ff": {
+        "A_mass": "{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",
+        "B_ratio": "{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}"
+      }
+    }
+  },
+  "ml04_ratiokey": {
+    "created": "2026-12-13T18:20:32",
+    "command": "python -m scripts.ml04_ratiokey runs/ml04_2026-12-13_TierA2_R1",
+    "purpose": "sensitivity run of the ratio arm on folds keyed on the ratio vector",
+    "arm": "B_ratio",
+    "targets": [
+      "fc",
+      "ff"
+    ],
+    "split_mode": "group",
+    "fold_key": "the 16 ratio columns of Arm B, each rounded to 4 decimals; curing age is not in the key",
+    "key_columns": [
+      "cement_to_cm_ratio",
+      "cement_strength_mpa",
+      "fly_ash_to_cm_ratio",
+      "slag_to_cm_ratio",
+      "silica_fume_to_cm_ratio",
+      "metakaolin_to_cm_ratio",
+      "nano_silica_to_cm_ratio",
+      "limestone_to_cm_ratio",
+      "quartz_powder_to_cm_ratio",
+      "sand_to_cm_ratio",
+      "max_agg_size_mm",
+      "water_to_cm_ratio",
+      "superplasticizer_to_cm_ratio",
+      "steel_fiber_vol_pct",
+      "fiber_aspect_ratio",
+      "spec_size_mm"
+    ],
+    "key_decimals": 4,
+    "groups": "ratio_group_id = groupby(key, sort=False).ngroup(), handed to evaluate.run_benchmark as groups",
+    "outer": "GroupKFold(5) on ratio_group_id, no shuffle",
+    "inner": "GroupKFold(3) on ratio_group_id of the outer training rows",
+    "random_folds": "KFold(5, shuffle=True, random_state=42), in the fold table only and compared with those of run_ml04; no random split is run",
+    "seed": 42,
+    "model_random_state": 42,
+    "tune": true,
+    "algorithms": [
+      "Ridge",
+      "ElasticNet",
+      "SVR",
+      "RandomForest",
+      "ExtraTrees",
+      "MLP",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "Stack"
+    ],
+    "grids": {
+      "Ridge": {
+        "model__alpha": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ]
+      },
+      "ElasticNet": {
+        "model__alpha": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "model__l1_ratio": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      },
+      "SVR": {
+        "model__regressor__C": [
+          0.1,
+          1,
+          10,
+          100,
+          1000
+        ],
+        "model__regressor__epsilon": [
+          0.01,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "model__regressor__gamma": [
+          "scale",
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "RandomForest": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "ExtraTrees": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "MLP": {
+        "model__regressor__hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "model__regressor__alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "model__regressor__learning_rate_init": [
+          0.001,
+          0.01
+        ]
+      },
+      "XGBoost": {
+        "model__max_depth": [
+          3,
+          5,
+          7
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__subsample": [
+          0.8,
+          1.0
+        ],
+        "model__reg_lambda": [
+          1.0,
+          5.0
+        ]
+      },
+      "LightGBM": {
+        "model__max_depth": [
+          3,
+          5,
+          -1
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__num_leaves": [
+          15,
+          31
+        ],
+        "model__reg_lambda": [
+          0.0,
+          5.0
+        ]
+      },
+      "CatBoost": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      }
+    },
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "grid_edge_rule": "not applied again",
+    "ratio_groups_registered": {
+      "fc": 169,
+      "ff": 131
+    },
+    "not_computed": "no summary over folds and no comparison with the main run; both follow from ratiokey_cv_metrics.csv and armB_cv_metrics_<target>.csv",
+    "files": {
+      "fold_assignments": "ratiokey_fold_assignments.csv",
+      "fold_integrity": "ratiokey_fold_integrity.json",
+      "cv_metrics": "ratiokey_cv_metrics.csv",
+      "cv_predictions": "ratiokey_cv_predictions.csv",
+      "timings": "ratiokey_timings.csv"
+    },
+    "xgboost_n_jobs": 4,
+    "cpu_threads": 16,
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "fold_integrity": {
+      "fc": {
+        "rows": 613,
+        "mass_groups": 198,
+        "ratio_groups": 169,
+        "ratio_groups_registered": 169,
+        "rows_per_outer_fold_ratio_keyed": [
+          123,
+          123,
+          123,
+          122,
+          122
+        ],
+        "rows_per_outer_fold_main": [
+          123,
+          123,
+          123,
+          122,
+          122
+        ],
+        "rows_per_outer_fold_random": [
+          123,
+          123,
+          123,
+          122,
+          122
+        ],
+        "ratio_groups_in_more_than_one_outer_fold": 0,
+        "ratio_groups_in_more_than_one_inner_fold_of_an_outer_training_set": 0,
+        "mass_groups_in_more_than_one_outer_fold": 0,
+        "mass_groups_holding_more_than_one_ratio_vector": 0,
+        "random_folds_equal_those_of_run_ml04": true,
+        "rows_whose_fold_differs_from_the_main_group_folds": 520,
+        "collapsed_sets": 8,
+        "mass_groups_in_collapsed_sets": 37,
+        "mass_groups_merged_away": 29,
+        "straddling_sets_under_the_main_group_folds": 8,
+        "rows_in_straddling_sets": 49
+      },
+      "ff": {
+        "rows": 316,
+        "mass_groups": 137,
+        "ratio_groups": 131,
+        "ratio_groups_registered": 131,
+        "rows_per_outer_fold_ratio_keyed": [
+          64,
+          63,
+          63,
+          63,
+          63
+        ],
+        "rows_per_outer_fold_main": [
+          64,
+          63,
+          63,
+          63,
+          63
+        ],
+        "rows_per_outer_fold_random": [
+          64,
+          63,
+          63,
+          63,
+          63
+        ],
+        "ratio_groups_in_more_than_one_outer_fold": 0,
+        "ratio_groups_in_more_than_one_inner_fold_of_an_outer_training_set": 0,
+        "mass_groups_in_more_than_one_outer_fold": 0,
+        "mass_groups_holding_more_than_one_ratio_vector": 0,
+        "random_folds_equal_those_of_run_ml04": true,
+        "rows_whose_fold_differs_from_the_main_group_folds": 253,
+        "collapsed_sets": 3,
+        "mass_groups_in_collapsed_sets": 9,
+        "mass_groups_merged_away": 6,
+        "straddling_sets_under_the_main_group_folds": 3,
+        "rows_in_straddling_sets": 20
+      }
+    },
+    "targets_done": [
+      "fc",
+      "ff"
+    ],
+    "fold_table_returned_by_run_benchmark": "equal to the fold table, row for row",
+    "minutes_total": 7.3
+  },
+  "ml04_repeats": {
+    "created": "2026-12-13T18:28:00",
+    "command": "python -m scripts.ml04_repeats runs/ml04_2026-12-13_TierA2_R1",
+    "purpose": "repeated CV of both arms, grouped and random split paired by seed, as ML01 R2 Part 5.4 (run_r2_part5_4)",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "arms": [
+      "A_mass",
+      "B_ratio"
+    ],
+    "targets": [
+      "fc",
+      "ff"
+    ],
+    "split_modes": [
+      "group",
+      "random"
+    ],
+    "outer": {
+      "group": "GroupKFold(5, shuffle=True, random_state=seed)",
+      "random": "KFold(5, shuffle=True, random_state=seed)"
+    },
+    "inner": {
+      "group": "GroupKFold(3)",
+      "random": "KFold(3, shuffle=True, random_state=seed)"
+    },
+    "model_random_state": 42,
+    "stack": "built inside evaluate.run_benchmark by models.make_stacking(random_state=seed): its members take the seed of the repeat, while the nine named algorithms keep random_state 42; Stack is never searched (as in ML01 R2 Part 5.4)",
+    "algorithms": [
+      "Ridge",
+      "ElasticNet",
+      "SVR",
+      "RandomForest",
+      "ExtraTrees",
+      "MLP",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "Stack"
+    ],
+    "grids": {
+      "Ridge": {
+        "model__alpha": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ]
+      },
+      "ElasticNet": {
+        "model__alpha": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "model__l1_ratio": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      },
+      "SVR": {
+        "model__regressor__C": [
+          0.1,
+          1,
+          10,
+          100,
+          1000
+        ],
+        "model__regressor__epsilon": [
+          0.01,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "model__regressor__gamma": [
+          "scale",
+          0.01,
+          0.1,
+          1.0
+        ]
+      },
+      "RandomForest": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "ExtraTrees": {
+        "model__max_depth": [
+          null,
+          10,
+          20
+        ],
+        "model__min_samples_leaf": [
+          1,
+          2,
+          5
+        ]
+      },
+      "MLP": {
+        "model__regressor__hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "model__regressor__alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "model__regressor__learning_rate_init": [
+          0.001,
+          0.01
+        ]
+      },
+      "XGBoost": {
+        "model__max_depth": [
+          3,
+          5,
+          7
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__subsample": [
+          0.8,
+          1.0
+        ],
+        "model__reg_lambda": [
+          1.0,
+          5.0
+        ]
+      },
+      "LightGBM": {
+        "model__max_depth": [
+          3,
+          5,
+          -1
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__num_leaves": [
+          15,
+          31
+        ],
+        "model__reg_lambda": [
+          0.0,
+          5.0
+        ]
+      },
+      "CatBoost": {
+        "model__depth": [
+          4,
+          6,
+          8
+        ],
+        "model__learning_rate": [
+          0.03,
+          0.1
+        ],
+        "model__l2_leaf_reg": [
+          1,
+          5
+        ]
+      }
+    },
+    "grids_source": {
+      "file": "runs\\r2_part4\\run_config.json",
+      "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+      "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410",
+      "sha256_form": "CRLF"
+    },
+    "grid_edge_rule": "not applied again",
+    "pairing": "both arms hold the same rows and mixture groups, so for a seed, target and split mode the outer fold of every row is the same in both arms; every fold table evaluate.run_benchmark returns is compared with the first of its seed, target and split mode, and the run stops on a difference",
+    "seed42_reference": {
+      "files": [
+        "armA_cv_summary_fc.csv",
+        "armA_cv_summary_ff.csv",
+        "armB_cv_summary_fc.csv",
+        "armB_cv_summary_ff.csv"
+      ],
+      "what": "random split of run_ml04, mean R2 per arm, target and algorithm",
+      "tolerance_R2": 0.001
+    },
+    "written": "per-fold scores only; no summary over folds, no optimism gap, no arm difference, no interval and no test",
+    "files": {
+      "cv_metrics": "repeats_cv_metrics.csv",
+      "cv_predictions": "repeats_cv_predictions.csv",
+      "fold_assignments": "repeats_fold_assignments.csv",
+      "timings": "repeats_timings.csv",
+      "seed42_check": "repeats_seed42_check.csv"
+    },
+    "xgboost_n_jobs": 4,
+    "cpu_threads": 16,
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "allow_dirty": false,
+    "git": {
+      "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+      "branch": "ml04-r1",
+      "dirty": false,
+      "uncommitted": []
+    },
+    "seed42_check": {
+      "rows": 40,
+      "rows_on_both_sides": true,
+      "largest_abs_diff": 2.220446049250313e-16,
+      "tolerance_R2": 0.001,
+      "reproduces_run_ml04": true
+    },
+    "seeds_done": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "pairing_check": {
+      "fold_tables_compared": 800,
+      "all_equal": true
+    },
+    "minutes_total": 295.3
+  },
+  "ml04_provenance": {
+    "created": "2026-12-13T23:23:46",
+    "command": "python -m scripts.ml04_provenance runs/ml04_2026-12-13_TierA2_R1",
+    "input_sha256": {
+      "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3",
+      "Mahjoubi2022_V3_labeled.xlsx": "61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc",
+      "MSU_RPC_2026_v1schema.xlsx": "5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc",
+      "tierC_targets_C6.csv": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    },
+    "files_not_read_by_the_run": {
+      "note": "in data/raw but read by no ML04 command; SHA-256 as found, not checked against a registered value",
+      "sha256": {
+        "MSU_RPC_2026_v3schema.xlsx": "3d5abf4f6177dd6820df797649fd3c54de6a56c849b3a53b0b53afc618cc5654"
+      }
+    },
+    "constants": {
+      "seed": 42,
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "alpha": 0.1,
+      "calibration_fraction": 0.25,
+      "fa_cm_band_edges": [
+        0.0,
+        0.3
+      ],
+      "fa_cm_band_decimals": 3,
+      "min_calib_per_band": 20,
+      "v3_curing_days_assumed": 28,
+      "spec_size_rule": "min(spec_width_mm, spec_length_mm)",
+      "fiber_aspect_ratio_rule": "len/dia when dia > 0; 0.0 when dia = len = 0 or fibre = 0",
+      "binder_definition": "cement + fly_ash + slag + silica_fume + nano_silica (metakaolin absent from V1); limestone, quartz powder and sand are not part of the denominator",
+      "arm_A_inputs_raw": 24,
+      "arm_B_inputs_raw": 17,
+      "conformal_method": "split_conformal_mondrian: split conformal, Mondrian on FA/cm bands (FA/cm rounded to 3 decimals; a band with at least 20 calibration rows has its own quantile, any other band the pooled one), base model tuned on the proper-training part as in ML01 R2 Part 4",
+      "base_model": "CatBoost",
+      "base_model_rule": "one base for both arms and both targets, in the conformal step and in SHAP, as ML01 R2 Part 4"
+    },
+    "data_rules": {
+      "entries": [
+        "r2_corrections",
+        "v1_as_published",
+        "as_published_algorithms",
+        "as_published_splits",
+        "arm_B_aggregate_rule",
+        "v3_screen_tolerance",
+        "v3_screen",
+        "c6_targets_file",
+        "c6_targets_sha256"
+      ],
+      "v3_screen_built_again": true,
+      "equal_to_the_record_of_run_ml04": true
+    },
+    "input_counts": {
+      "fc_A_mass": {
+        "raw": 24,
+        "encoded": 28
+      },
+      "fc_B_ratio": {
+        "raw": 17,
+        "encoded": 19
+      },
+      "ff_A_mass": {
+        "raw": 24,
+        "encoded": 28
+      },
+      "ff_B_ratio": {
+        "raw": 17,
+        "encoded": 19
+      }
+    },
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

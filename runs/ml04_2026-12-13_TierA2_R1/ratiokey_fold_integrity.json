@@ -1,0 +1,78 @@
+{
+  "fc": {
+    "rows": 613,
+    "mass_groups": 198,
+    "ratio_groups": 169,
+    "ratio_groups_registered": 169,
+    "rows_per_outer_fold_ratio_keyed": [
+      123,
+      123,
+      123,
+      122,
+      122
+    ],
+    "rows_per_outer_fold_main": [
+      123,
+      123,
+      123,
+      122,
+      122
+    ],
+    "rows_per_outer_fold_random": [
+      123,
+      123,
+      123,
+      122,
+      122
+    ],
+    "ratio_groups_in_more_than_one_outer_fold": 0,
+    "ratio_groups_in_more_than_one_inner_fold_of_an_outer_training_set": 0,
+    "mass_groups_in_more_than_one_outer_fold": 0,
+    "mass_groups_holding_more_than_one_ratio_vector": 0,
+    "random_folds_equal_those_of_run_ml04": true,
+    "rows_whose_fold_differs_from_the_main_group_folds": 520,
+    "collapsed_sets": 8,
+    "mass_groups_in_collapsed_sets": 37,
+    "mass_groups_merged_away": 29,
+    "straddling_sets_under_the_main_group_folds": 8,
+    "rows_in_straddling_sets": 49
+  },
+  "ff": {
+    "rows": 316,
+    "mass_groups": 137,
+    "ratio_groups": 131,
+    "ratio_groups_registered": 131,
+    "rows_per_outer_fold_ratio_keyed": [
+      64,
+      63,
+      63,
+      63,
+      63
+    ],
+    "rows_per_outer_fold_main": [
+      64,
+      63,
+      63,
+      63,
+      63
+    ],
+    "rows_per_outer_fold_random": [
+      64,
+      63,
+      63,
+      63,
+      63
+    ],
+    "ratio_groups_in_more_than_one_outer_fold": 0,
+    "ratio_groups_in_more_than_one_inner_fold_of_an_outer_training_set": 0,
+    "mass_groups_in_more_than_one_outer_fold": 0,
+    "mass_groups_holding_more_than_one_ratio_vector": 0,
+    "random_folds_equal_those_of_run_ml04": true,
+    "rows_whose_fold_differs_from_the_main_group_folds": 253,
+    "collapsed_sets": 3,
+    "mass_groups_in_collapsed_sets": 9,
+    "mass_groups_merged_away": 6,
+    "straddling_sets_under_the_main_group_folds": 3,
+    "rows_in_straddling_sets": 20
+  }
+}

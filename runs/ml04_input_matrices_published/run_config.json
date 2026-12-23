@@ -1,0 +1,51 @@
+{
+  "created": "2026-12-11T12:56:02",
+  "purpose": "ML04 input matrices for KUCSC's cell-by-cell check, no model fitted",
+  "corrections": "V1 as published: C1 and C5 off",
+  "r2_corrections": true,
+  "v1_as_published": true,
+  "as_published_algorithms": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees",
+    "Stack"
+  ],
+  "as_published_splits": [
+    "group"
+  ],
+  "arm_B_aggregate_rule": "sand_to_cm_ratio = (sand_kg_m3 + coarse_agg_kg_m3) / cm",
+  "v3_screen_tolerance": 0.0001,
+  "v3_screen": null,
+  "c6_targets_file": "tierC_targets_C6.csv",
+  "c6_targets_sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f",
+  "v3_screen_excluded_rows": null,
+  "v3_screen_family_rows": null,
+  "rows_removed": {},
+  "mixture_groups": {
+    "fc": 199,
+    "ff": 137
+  },
+  "rows_per_file": {
+    "ArmA_V1_fc_published": 618,
+    "ArmA_V1_ff_published": 316,
+    "ArmB_V1_fc_published": 618,
+    "ArmB_V1_ff_published": 316
+  },
+  "nan_cells_per_file": {
+    "ArmA_V1_fc_published": 0,
+    "ArmA_V1_ff_published": 0,
+    "ArmB_V1_fc_published": 0,
+    "ArmB_V1_ff_published": 0
+  },
+  "ratiokey_folds": null,
+  "input_sha256": {
+    "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3"
+  },
+  "allow_dirty": false,
+  "git": {
+    "commit": "5651e123283db720e18dbbdfa0d057d4c7247d80",
+    "branch": "ml04-r1",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
