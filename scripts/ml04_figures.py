@@ -1,7 +1,7 @@
 """ML04 manuscript figures.
 
-Revisions requested for the draft: Figure 4 is a paired-difference plot, Figures
-8 and 9 are merged into a coverage-versus-width view, box plots follow the house
+The paired difference is drawn per algorithm (fig04_paired_difference), coverage and
+width are merged into one view (fig08_09_coverage_vs_width), box plots follow the house
 style, and every axis label comes from LABELS below so the notation is identical
 across figures. Each figure is written as PNG and PDF at 300 dpi alongside the
 CSV it was drawn from. No plotted value differs from the source outputs.
@@ -206,7 +206,7 @@ def fig_shap_relabelled(run_dir, out_dir, top_n=15):
 
 
 # ---------------------------------------------------------------- Figures 8+9
-# Band names as they appear in Table 7.
+# Band names as they appear in the tables of the article.
 BAND_LABEL = {"FA_zero": "0", "FA_low": "(0, 0.30]", "FA_high": "> 0.30"}
 BAND_MARKER = {"FA_zero": "o", "FA_low": "s", "FA_high": "^"}
 

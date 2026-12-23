@@ -1,26 +1,24 @@
 """
-data_prep.py  (real-data version, dual-target)
+data_prep.py  (dual-target)
 ----------------------------------------------
-Loads and prepares the three verified data files per the manuscript
-(Main.pdf) and the Master Parameter Set.
+Loads and prepares the verified data files as described in the companion article.
 
 Targets:  fc (Compressive strength sheet)  |  ff (Flexural strength sheet)
 Rules implemented here:
   - data_flag exclusions: only rows with data_flag == "ok" are used
-    (8 flagged rows in fc, 1 in ff -- manuscript section 2.2 / 2.5)
+    (8 flagged rows in fc, 1 in ff -- Sections 2.2 and 2.5 of the companion article)
   - RULE_3 (V1 _provenance): cement_strength_mpa, cement_type_code,
     cement_class_code are CATEGORICAL, never continuous
-  - Feature configurations (Master Parameter Set):
+  - Feature configurations:
       FULL        = all 24 inputs           -> Tier A + Tier C
-      COMMON12    = 12 shared with Marani   -> Tier B (fc only)
+      COMMON12    = 12 shared inputs        -> Tier B (fc) and Tier B-FS (ff)
       NO_SIZE     = FULL minus specimen dims -> size-ablation check
   - COMMON12 harmonisation: V1's sand + coarse are summed AT RUNTIME to
-    match Marani's merged-aggregate definition (manuscript section 3.6).
+    match Marani's merged-aggregate definition (Section 3.6 of the companion article).
     The data files are never modified.
-  - GROUPS: group = SOURCE STUDY (professor's directive). The V1 file has
-    no per-row source column, so groups come from an external lookup file
-    the team will provide -- see get_groups() below. NO similarity-based
-    or AI-computed grouping is permitted.
+  - GROUPS: one group = one mixture, by exact match on the 21 composition
+    columns (COMP_COLS); see get_groups() below. No similarity-based
+    grouping.
 """
 
 import hashlib
@@ -35,20 +33,20 @@ MARANI_FILE = "Marani810_testready_v1schema.xlsx"
 MSU_FILE = "MSU_RPC_2026_v1schema.xlsx"
 TIERBFS_FILE = "TierBFS_external_test_cmd60.xlsx"
 
-# ---- R2 data corrections (KUCSC pre-run, CMD-300) ---------------------------
-# Register: 06_Collaboration/DATA_CORRECTIONS_R2.md (KUCSC repo). Applied at load
-# time only; the data files are never modified. R2_CORRECTIONS = False gives the
-# data as published (R1 behaviour) for the sensitivity runs.
+# ---- Data corrections C0-C6 ---------------------------------------------------
+# Applied at load time only; the data files are never modified.
+# R2_CORRECTIONS = False gives the data as published (first version of the pipeline) for the
+# sensitivity runs.
 R2_CORRECTIONS = True
-# 5.5 (answer of 20 Oct): V1 as published, i.e. C1 and C5 off for the training
-# data only. Set by the 5.5 runner's --as-published option; off by default.
+# Run r2_part5_5: V1 as published, i.e. C1 and C5 off for the training
+# data only. Set by the --as-published option of run_r2_part5_5.py; off by default.
 V1_AS_PUBLISHED = False
 STEEL_KG_PER_VOLPCT = 78.5                 # C0: 7850 kg/m3 / 100 -> kg/m3 per 1 vol% steel
 C1_FROM, C1_TO = 8.0, 8 * 2400 / 7800      # C1: mass % of concrete (2400) -> vol % of steel (7800)
 C1_EXPECTED = {"fc": 41, "ff": 29}         # C1: rows with steel_fiber_pct == 8.0 (data_flag ok)
 C2_ROWS = ["V1_CS_0173", "V1_CS_0174", "V1_CS_0175", "V1_CS_0176", "V1_CS_0177"]  # C2 = C5 cut of V1 fc
-C4_PAPER, C4_EXPECTED = "Ref-98", 8        # C4 (CMD-298): every Ref-98 row of Tier B-FS
-C5_THRESHOLD = 3000.0                      # C5 (CMD-298): mass without fibre > 3000 kg/m3 -> excluded
+C4_PAPER, C4_EXPECTED = "Ref-98", 8        # C4: every Ref-98 row of Tier B-FS
+C5_THRESHOLD = 3000.0                      # C5: mass without fibre > 3000 kg/m3 -> excluded
 C5_EXPECTED = {"V1_fc": 5, "V1_ff": 0, "TierB_Marani": 0, "TierBFS_Malik": 3,
                "TierC_MSU_fc": 0, "TierC_MSU_ff": 0}
 # C5 mass columns: every kg/m3 input of the file, fibre excluded (V1/Marani/MSU
@@ -58,7 +56,7 @@ C5_MASS_COLS = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m
                 "quartz_powder_kg_m3", "water_kg_m3", "superplasticizer_kg_m3"]
 R2_DROPPED = {}                            # row_ids removed by C4 / C5 in the last load, per set
 # C6 (Tier C targets only): mean of all specimens tested at 28 days, half-up to
-# 2 decimals, no specimen excluded (KUCSC, from Dr Krit's specimen-level data).
+# 2 decimals, no specimen excluded.
 C6_FILE = "tierC_targets_C6.csv"
 C6_SHA256 = "ee09e7ef089b8c4790f6a3487ccaca7572c5382ead222b229a2624d1f1abc9a3"
 C6_RULE = ("Tier C target = mean of all specimens tested at 28 days, rounded half-up "
@@ -66,7 +64,7 @@ C6_RULE = ("Tier C target = mean of all specimens tested at 28 days, rounded hal
 
 
 def _c5_mass_rule(df, name):
-    """C5 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD298-4]): drop rows whose mass
+    """C5: drop rows whose mass
     without fibre exceeds C5_THRESHOLD kg/m3. C2 is one case of this rule."""
     cols = [c for c in C5_MASS_COLS if c in df.columns]
     mass = df[cols].apply(pd.to_numeric, errors="coerce").fillna(0).sum(axis=1)
@@ -87,8 +85,8 @@ MALIK_TO_V1 = {
     "sp": "superplasticizer_kg_m3", "fiber_kg": "steel_fiber_pct",
 }
 
-# Path where the professor-supplied row_id -> source lookup will live.
-# Expected format: CSV with columns  row_id,source_id  covering every V1 row.
+# Optional row_id -> source lookup (no such file is distributed here).
+# Not used: groups are built by get_groups() from the composition columns.
 SOURCE_MAP_PATH = Path("data/group_map/v1_source_map.csv")
 
 TARGETS = {
@@ -110,7 +108,7 @@ NUMERIC_FEATURES = [
 
 FULL_FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES  # 21 + 3 = 24
 
-# Manuscript section 3.6 -- the 12 descriptors genuinely present in BOTH
+# Section 3.6 of the companion article -- the 12 descriptors present in BOTH
 # V1 and Marani. sand here means the runtime-merged (sand + coarse) column.
 COMMON12_FEATURES = [
     "cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3",
@@ -130,7 +128,7 @@ FEATURE_CONFIGS = {
 
 
 def _add_merged_aggregate(df: pd.DataFrame) -> pd.DataFrame:
-    """Runtime harmonisation for COMMON12 (section 3.6). Never saved to disk."""
+    """Runtime harmonisation for COMMON12 (Section 3.6 of the companion article). Never saved to disk."""
     df = df.copy()
     df["sand_merged_kg_m3"] = df["sand_kg_m3"].fillna(0) + df["coarse_agg_kg_m3"].fillna(0)
     return df
@@ -160,14 +158,14 @@ def load_training(target: str, verify: bool = True) -> pd.DataFrame:
               f"{ {k: int(v) for k, v in flags.items() if k != 'ok'} }")
 
     if R2_CORRECTIONS and not V1_AS_PUBLISHED:
-        # C1 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD297-1]): fibre 8.0 recorded as
+        # C1: fibre 8.0 recorded as
         # mass % of concrete -> 8 x 2400 / 7800 vol % of steel (fc 41, ff 29 rows)
         hit = df["steel_fiber_pct"] == C1_FROM
         assert int(hit.sum()) == C1_EXPECTED[target], (target, int(hit.sum()))
         df.loc[hit, "steel_fiber_pct"] = C1_TO
         print(f"[data_prep] R2 C1 {target}: {int(hit.sum())} row(s) steel_fiber_pct "
               f"{C1_FROM:g} -> {C1_TO:.6f}")
-        # C5 (includes C2, [PI-NUMBER-CMD297-2] / [PI-NUMBER-CMD298-4])
+        # C5 (includes C2)
         df = _c5_mass_rule(df, f"V1_{target}")
         if target == "fc" and C5_THRESHOLD == 3000.0:
             assert R2_DROPPED["V1_fc"] == C2_ROWS, R2_DROPPED["V1_fc"]
@@ -178,7 +176,7 @@ def load_training(target: str, verify: bool = True) -> pd.DataFrame:
     return df
 
 
-# GROUPING_SPEC_FOR_DHRUV (ratified, CMD-63): one group = one unique mixture,
+# Grouping rule: one group = one unique mixture,
 # by EXACT matching on the 21 composition columns. NO curing_days, NO specimen
 # dims, NO target in the key -- same mix at another age/size is the same mix.
 # Deterministic exact matching on file values; never similarity, never edits
@@ -193,8 +191,8 @@ COMP_COLS = [
     "steel_fiber_pct", "steel_fiber_dia_mm", "steel_fiber_len_mm",
 ]
 
-# Acceptance numbers from GROUPING_SPEC section e (post flag-drop):
-# R2 (DATA_CORRECTIONS_R2): fc 199 -> 198 after C2/C5 (5 rows = 1 mixture); ff unchanged
+# Expected group counts (after dropping the flagged rows):
+# With the load-time corrections: fc 199 -> 198 after C2/C5 (5 rows = 1 mixture); ff unchanged
 EXPECTED_GROUPS = {"fc": 198, "ff": 137}
 EXPECTED_GROUPS_PUBLISHED = {"fc": 199, "ff": 137}   # data as published (R2_CORRECTIONS = False)
 EXPECTED_MAX_FAMILY = 12
@@ -202,9 +200,9 @@ EXPECTED_MAX_FAMILY = 12
 
 def get_groups(df: pd.DataFrame, target: str) -> pd.Series:
     """
-    Build group_id per the ratified GROUPING_SPEC: exact match on the 21
-    composition columns, computed AFTER flag-dropping (load_training already
-    drops), file never modified. Verifies the spec's acceptance counts.
+    Build group_id: exact match on the 21 composition columns, computed
+    AFTER flag-dropping (load_training already drops), file never modified.
+    Verifies the expected group counts.
     """
     nan_rows = df[df[COMP_COLS].isna().any(axis=1)]["row_id"].tolist()
     if nan_rows:
@@ -251,7 +249,7 @@ def load_marani(verify: bool = True) -> pd.DataFrame:
     df = pd.read_excel(DATA_DIR / MARANI_FILE, sheet_name="Marani651_testready")
     assert len(df) == 651, f"Expected 651 Marani rows, found {len(df)}"
     if R2_CORRECTIONS:
-        df = _c5_mass_rule(df, "TierB_Marani")   # C5: 0 rows at 3000 (DATA_CORRECTIONS_R2)
+        df = _c5_mass_rule(df, "TierB_Marani")   # C5: 0 rows at 3000
     df = _add_merged_aggregate(df)
     return df
 
@@ -275,8 +273,8 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
     Tier C experimental set (11 mixes) for either target.
     Returns df including mix_id and subset_tag (in_domain / ood_ca);
     the two subsets must always be REPORTED SEPARATELY.
-    NOTE: cement grade 42.5 in this file is an ASSUMED value; run.py must
-    run the mandatory 42.5 vs 52.5 sensitivity pair for Tier C.
+    NOTE: cement grade 42.5 in this file is an ASSUMED value; Tier C is run at
+    both grades, 42.5 and 52.5 (predict_tiers.py).
     """
     if verify:
         verify_required([MSU_FILE], data_dir=DATA_DIR)
@@ -296,23 +294,26 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
 
 def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     """
-    Tier B-FS external FLEXURAL test set (Malik 2025), 301 rows.
-    EXTERNAL TEST ONLY -- never training (READ_ME rule).
+    Tier B-FS external FLEXURAL test set (Malik 2025), 301 rows in the file.
+    EXTERNAL TEST ONLY -- never training.
 
     Reads the pre-computed governance flags verbatim (never recomputes):
-      final_role: in_domain_headline (235) | OOD_diagnostic (66)
+      final_role: in_domain_headline | OOD_diagnostic
+        (301 rows in the file; 290 after C4 and C5: 224 in_domain_headline,
+         66 OOD_diagnostic)
         -> OOD rows carry NO coverage guarantee and must never be pooled
-           into the headline (ratified มติ 31).
-    Columns are renamed to the V1 schema (MALIK_TO_V1); 'sand' is already a
-    merged fine+coarse aggregate quantity (as in Marani), exposed under the
-    COMMON12 merged name. ff target is exposed as 'strength'.
+           into the headline.
+    Columns are renamed to the V1 schema (MALIK_TO_V1); the source records
+    sand and no coarse aggregate; coarse is set to 0, so the merged quantity
+    equals sand, exposed under the COMMON12 merged name. ff target is exposed
+    as 'strength'.
     """
     if verify:
         verify_required([TIERBFS_FILE], data_dir=DATA_DIR)
     df = pd.read_excel(DATA_DIR / TIERBFS_FILE, sheet_name="TierBFS_external_test")
     assert len(df) == 301, f"Expected 301 Tier B-FS rows, found {len(df)}"
 
-    # FIX (professor 2026-07-29): drop byte-identical duplicate rows, then
+    # Drop byte-identical duplicate rows, then
     # give every row a GUARANTEED-UNIQUE row_id. Malik's 'mixid' has ~59
     # blank values and short labels reused across papers, so it is not a
     # safe unique key. We drop exact full-row duplicates first, then build
@@ -327,16 +328,16 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
 
     out = df.rename(columns=MALIK_TO_V1).copy()
     if R2_CORRECTIONS:
-        # C0 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD296-1]): Malik fiber_kg is kg/m3,
+        # C0: Malik fiber_kg is kg/m3,
         # not vol % -> steel_fiber_pct = fiber_kg / 78.5; blank fibre -> 0.
-        # (C3, [PI-NUMBER-CMD297-4]: superplasticizer kept as in the file.)
+        # (C3: superplasticizer kept as in the file.)
         out["steel_fiber_pct"] = (pd.to_numeric(df["fiber_kg"], errors="coerce")
                                   .fillna(0) / STEEL_KG_PER_VOLPCT)
     out["coarse_agg_kg_m3"] = 0.0
     out["sand_merged_kg_m3"] = out["sand_kg_m3"].fillna(0)
-    # DOCUMENTED ASSUMPTION (Malik READ_ME): the Malik flexural block has NO
-    # age column, so ff is taken at the standard 28-day test age. This is a
-    # ratified caveat, declared in the manuscript -- not a silent fill.
+    # DOCUMENTED ASSUMPTION (Malik): the Malik flexural block has NO
+    # age column, so ff is taken at the standard 28-day test age. This
+    # caveat is declared in the companion article -- not a silent fill.
     out["curing_days"] = 28.0
     out["curing_age_assumed"] = True
     out["strength"] = df["ff_mpa"]
@@ -349,7 +350,7 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
         out[c] = df[c]
     assert out["row_id"].is_unique, "TierB-FS row_id not unique after fix"
     if R2_CORRECTIONS:
-        # C4 (CMD-298, [PI-NUMBER-CMD298-2]): exclude every Ref-98 row (8 in-domain
+        # C4: exclude every Ref-98 row (8 in-domain
         # rows; their twins in the Malik original record PE fibre). row_id is
         # built BEFORE the cut so the ids stay those of the full 301-row file.
         c4 = df["paper_ffill"].astype(str).str.startswith(C4_PAPER).to_numpy()
@@ -357,7 +358,7 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
         R2_DROPPED["TierBFS_Malik_C4"] = out.loc[c4, "row_id"].tolist()
         out = out[~c4].copy()
         print(f"[data_prep] R2 C4 TierB-FS: {int(c4.sum())} Ref-98 row(s) excluded")
-        # C5 (CMD-298, [PI-NUMBER-CMD298-4]): 3 in-domain rows at 3000 kg/m3
+        # C5: 3 in-domain rows at 3000 kg/m3
         # (coarse_agg_kg_m3 is the 0.0 set above, so the mass = Malik's 10 kg/m3 inputs)
         out = _c5_mass_rule(out, "TierBFS_Malik").reset_index(drop=True)
     return out

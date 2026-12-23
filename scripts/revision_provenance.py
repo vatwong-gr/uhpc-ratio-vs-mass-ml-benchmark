@@ -1,4 +1,4 @@
-"""Provenance checks shared by the ML01 revision scripts.
+"""Provenance checks shared by the revision scripts.
 
 The git state is read before anything is written, and generated output under
 runs/ is ignored -- the same rule run.py uses -- so a run's own output folder
@@ -40,7 +40,7 @@ def require_clean(allow_dirty=False):
 
 def record_environment(out_dir):
     """Write environment.txt: Python, platform, CPU threads, key package
-    versions and the full pip freeze (R2 protocol e)."""
+    versions and the full pip freeze."""
     import os
     import sys
     lines = [f"python: {platform.python_version()}", f"platform: {platform.platform()}",
@@ -59,7 +59,7 @@ def record_environment(out_dir):
 
 def check_environment(official_dir, out_dir):
     """Record the environment and stop if scikit-learn differs from the
-    official run: GroupKFold assigns groups to folds differently across
+    reference run (runs/2026-07-31_142807_fc-ff): GroupKFold assigns groups to folds differently across
     versions, which would change the folds and make the comparison invalid."""
     import sklearn
     record_environment(out_dir)

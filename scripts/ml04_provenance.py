@@ -210,7 +210,7 @@ def write_fold_integrity(run_dir: Path):
                          f"{sub.group_id.nunique()} groups, fold sizes {sizes}, "
                          f"groups crossing outer folds = {int(crossing)} ({expectation})")
 
-        # section 5.2 row counts, recomputed from the source data
+        # row counts of the data rules, recomputed from the source data
         df = dp.load_training(target, verify=False)
         width_ne_len = int((df["spec_width_mm"] != df["spec_length_mm"]).sum())
         fibre_zeroed = int(((df["steel_fiber_dia_mm"] == 0)

@@ -1,4 +1,4 @@
-# config.yaml -- P_ML01 protocol constants (from IMPLEMENTATION_BRIEF + GROUPING_SPEC)
+# config.yaml -- protocol constants of the benchmark
 # Single source of truth for the pipeline; run.py reads this.
 
 seed: 42
@@ -8,8 +8,8 @@ data:
   v1_file: Mahjoubi2021_V1_labeled.xlsx
   marani_file: Marani810_testready_v1schema.xlsx
   msu_file: MSU_RPC_2026_v1schema.xlsx
-  # tier_bfs_file: TierBFS_external_test_cmd60.xlsx   # Malik screened set -- NOT YET RECEIVED
-  group_col: group_id          # constructed in-pipeline (GROUPING_SPEC d.3); file immutable
+  # tier_bfs_file: TierBFS_external_test_cmd60.xlsx   # Tier B-FS screened set (the code reads data_prep.TIERBFS_FILE)
+  group_col: group_id          # constructed in-pipeline; file immutable
 
 cv:
   outer_folds: 5               # GroupKFold, grouped
@@ -23,12 +23,12 @@ conformal:
   method: split                # split conformal = clean 1-alpha guarantee
                                # (CV+/Jackknife+ guarantee only 1-2*alpha -- if ever
                                #  used, the output MUST state that weaker guarantee)
-  mondrian_by: fly_ash_bands   # group-conditional calibration target (protocol goal)
-  fa_edges: [15.0, 30.0]       # fly-ash % band edges: FA_low / FA_mid / FA_high
-                               # (revisit against the real FA distribution)
+  mondrian_by: fly_ash_bands   # per-band calibration of run.py --conformal (the companion article's intervals use one pooled quantile)
+  fa_edges: [15.0, 30.0]       # fly-ash band edges in kg/m3: FA_low / FA_mid / FA_high
+                               # (the companion article's fly-ash subgroups are > 30 kg/m3 against none)
 
 metrics:
-  # ADDENDUM item 3 -- canonical definition:
+  # canonical definition:
   # compute R2/RMSE/MAE PER OUTER FOLD on that fold's test set;
   # report mean across folds +/- SAMPLE std (ddof=1); never pool predictions.
   per_fold: true
@@ -38,5 +38,5 @@ size_ablation:
   configs: [FULL, NO_SIZE]     # both reported (feature-level leakage check)
 
 msu:
-  cement_grade_sensitivity: [42.5, 52.5]   # mandatory dual run (assumed grade)
+  cement_grade_sensitivity: [42.5, 52.5]   # both grades are run (the grade in the file is assumed)
   report_subsets_separately: true          # in_domain (M001-M006) vs ood_ca (M007-M011)

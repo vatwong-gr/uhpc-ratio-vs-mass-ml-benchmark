@@ -1,6 +1,6 @@
-# RPC-ML-2026 (P_ML01) -- pinned to the versions verified in the project env
+# Pinned to the versions verified in the project environment
 # Install: pip install -r requirements.txt
-# (M4 output contract also requires `pip freeze > results/environment.txt`
+# (The pipeline also writes `pip freeze` to environment.txt
 #  per run -- that snapshot, not this file, is the per-run record.)
 pandas==3.0.3
 numpy==2.4.6

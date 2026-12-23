@@ -1,7 +1,7 @@
-"""Part 4's final grids, for the later R2 parts (5.1, 5.2, 5.4).
+"""Final grids of runs/r2_part4, for the later runs (r2_part5_1, _5_2, _5_4).
 
-The grid-edge rule ran once, in Part 4. Later parts read the grids it ended
-with from Part 4's run_config.json and pass them to get_algorithms(grids=...)
+The grid-edge rule ran once, in runs/r2_part4. Later runs read the grids it ended
+with from its run_config.json and pass them to get_algorithms(grids=...)
 unchanged, without applying the rule again.
 """
 

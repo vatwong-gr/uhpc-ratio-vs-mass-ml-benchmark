@@ -1,4 +1,4 @@
-"""Export the ML04 input matrices for KUCSC's cell-by-cell check.
+"""Export the ML04 input matrices for a cell-by-cell check.
 
 No model is fitted. The matrices are built by the functions the ML04 runs call
 (ml04_features: build_arm_A, build_arm_B, build_v3_screen, build_v3_inputs,
@@ -30,7 +30,7 @@ from scripts import ml04_features as feat
 from scripts import ml04_ratiokey as ratiokey
 from scripts.revision_provenance import record_environment
 
-# Column sets copied from KUCSC's contract for the reference matrices, kept
+# Column sets copied from the contract for the reference matrices, kept
 # separate from the pipeline so the check does not compare the code with itself.
 FULL24 = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3", "nano_silica_kg_m3",
           "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3", "max_agg_size_mm", "quartz_powder_kg_m3",

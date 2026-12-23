@@ -5,8 +5,8 @@ SHA-256 integrity verification for all raw data files, checked against
 DATA_SOURCES.md before anything is loaded.
 
 WHY THIS EXISTS
-The team's governance rule: "Verify SHA-256 of every file against
-DATA_SOURCES.md before use." Raw files are IMMUTABLE -- if a file's hash
+Every file is verified by SHA-256 against
+DATA_SOURCES.md before use. Raw files are IMMUTABLE -- if a file's hash
 does not match the reference, either the download is corrupted or someone
 (accidentally) modified it, e.g. by re-saving it in Excel. Either way,
 training on it would make results non-reproducible and non-auditable, so
@@ -110,7 +110,7 @@ def verify_required(filenames: list[str], data_dir: str | Path = "data/raw") -> 
 
 
 if __name__ == "__main__":
-    # Standalone check of all three Paper-1 files:
+    # Standalone check of three of the four input workbooks (the Tier B-FS file is checked by data_prep.load_tier_bfs):
     files = [
         "Mahjoubi2021_V1_labeled.xlsx",
         "MSU_RPC_2026_v1schema.xlsx",
