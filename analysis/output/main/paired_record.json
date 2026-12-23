@@ -1,0 +1,151 @@
+{
+  "script": "ml04_stats_paired.py",
+  "script_sha256": "d5c8a3adfd9868b562bd93e8dc3bfd7d44175bf18607611afd90fa5e0cbac67d",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "difference": "B-A",
+    "targets": "['fc', 'ff']",
+    "k": "5",
+    "seeds": "['42-51']",
+    "n2n1": "0.25",
+    "algorithms": "",
+    "skip_main": "False",
+    "skip_repeats": "False",
+    "r2_places": "3",
+    "err_places": "1"
+  },
+  "read": [
+    {
+      "file": "repeats_cv_metrics.csv",
+      "rows": 4000,
+      "sha256": "8a87dc2fed5faf771e891524fa1fc33c262c42f025716ab74c5ba1620d1a6351"
+    },
+    {
+      "file": "repeats_fold_assignments.csv",
+      "rows": 18580,
+      "sha256": "eb03fd7e929333efbd34b9ca7a7244d534ba802133d7aa8c17a77037d01d3560"
+    },
+    {
+      "file": "repeats_cv_predictions.csv",
+      "rows": 371600,
+      "sha256": "44b9ee768f91015d8bfd8f034f5139f79acbad5039c2b214562fab93ab48c7ae"
+    },
+    {
+      "file": "run_config.json",
+      "rows": 16,
+      "sha256": "dfad4026b1e916f974c639fbad70cec7fdce0d4a45d3877de3e27676f110a861"
+    },
+    {
+      "file": "armA_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "626036af1724c64c2aa285c791d3afd40f6e251b5e30f8d2e7f767e26ae75645"
+    },
+    {
+      "file": "armB_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "a17fb59e9690bafc61255ca8141437ac02b887dec53ecb7da36d21c69190a789"
+    },
+    {
+      "file": "fold_assignments_fc.csv",
+      "rows": 1226,
+      "sha256": "e4ce92ad745e2e8355c95974d21c0ec767f5ddb838290114581f8c63935b26e6"
+    },
+    {
+      "file": "cv_predictions_fc.csv",
+      "rows": 24520,
+      "sha256": "70a3f56870b1e246e5253650ebad119b8c4450bc5deb057fe9af0dc9627938d6"
+    },
+    {
+      "file": "armA_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "0c5110aaeff1f7b7585a4c718e3078f2230095d02f44865efb394645b5c9a46a"
+    },
+    {
+      "file": "armB_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "f58f1edfb47c636a57ec17a0eb223525cf2f0635d6b104c7ab8305a4e10ad299"
+    },
+    {
+      "file": "fold_assignments_ff.csv",
+      "rows": 632,
+      "sha256": "b5b2f7e8d47c6a3cfd80faa54c22d331075ac1ea013eed3469648c7cc38522a4"
+    },
+    {
+      "file": "cv_predictions_ff.csv",
+      "rows": 12640,
+      "sha256": "c1b2b9d1d0644f747049b845979d3f1561b49a8303bb1d67d5bbbd3afcf36bc8"
+    },
+    {
+      "file": "representation_compare_fc.csv",
+      "rows": 10,
+      "sha256": "097b56e2fa15d258ba6c1eff2254f572ca1a6c4acc14fd9790e3743a726866aa"
+    },
+    {
+      "file": "representation_compare_ff.csv",
+      "rows": 10,
+      "sha256": "ad412377a885ffb90294b0e7c18fced22b2d1c2699a03cfe8deb71caf14d67ec"
+    },
+    {
+      "file": "figures/fig04_paired_difference_source.csv",
+      "rows": 20,
+      "sha256": "96bc93468b4a44ea4e23517c1cacd3ed803882bd804e72838da300fa89935634"
+    }
+  ],
+  "written": [
+    {
+      "file": "paired_fold_check.csv",
+      "rows": 44
+    },
+    {
+      "file": "paired_run_record.csv",
+      "rows": 2
+    },
+    {
+      "file": "paired_by_fold.csv",
+      "rows": 2000
+    },
+    {
+      "file": "paired_by_seed.csv",
+      "rows": 400
+    },
+    {
+      "file": "paired_over_repeats.csv",
+      "rows": 120
+    },
+    {
+      "file": "paired_gap_by_seed.csv",
+      "rows": 200
+    },
+    {
+      "file": "paired_gap_over_repeats.csv",
+      "rows": 20
+    },
+    {
+      "file": "paired_main_by_fold.csv",
+      "rows": 200
+    },
+    {
+      "file": "paired_main_summary.csv",
+      "rows": 120
+    },
+    {
+      "file": "paired_match.csv",
+      "rows": 6
+    }
+  ],
+  "claim_file": "paired_claim.txt",
+  "notes": {
+    "interval of paired_over_repeats.csv": "Eq. S10.1 applied to the paired fold differences (Bouckaert and Frank, Section 3.3); R2 only; not a formula of the companion study's code or Supplementary; no test statistic and no p-value is computed"
+  },
+  "incomplete_combinations": [],
+  "comparisons": 6,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

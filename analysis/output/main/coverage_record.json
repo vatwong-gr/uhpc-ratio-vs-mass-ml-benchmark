@@ -1,0 +1,116 @@
+{
+  "script": "ml04_stats_coverage.py",
+  "script_sha256": "e16a1d26676e883f96d928aed621613fc3d0ed3aaec9f09bda4f436988d41f6d",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "targets": "['fc', 'ff']",
+    "bases": "['CatBoost', 'XGBoost', 'ExtraTrees']",
+    "seeds": "['42-51']",
+    "headline_seed": "42",
+    "skip_headline": "False",
+    "skip_seeds": "False",
+    "cov_places": "1",
+    "width_places": "2"
+  },
+  "read": [
+    {
+      "file": "predictions_intervals_fc.csv",
+      "rows": 1226,
+      "sha256": "4d8a834d429fb4df58e06f69b95c2715b547e7db8ddfb6627205448a5ae4d8e5"
+    },
+    {
+      "file": "msu_predictions_fc.csv",
+      "rows": 44,
+      "sha256": "a072d0c0767171cffe3b3a08fc8599f37ca2d5ee4a56a694d9f788dad7879101"
+    },
+    {
+      "file": "predictions_intervals_ff.csv",
+      "rows": 632,
+      "sha256": "6b3f6512562f2a5b3236d5c698b272cd9b5fb4b872d63216f80295987ed35bc5"
+    },
+    {
+      "file": "msu_predictions_ff.csv",
+      "rows": 44,
+      "sha256": "39caebe117aaa7b2de86731d5af812196fe052f5bfc4fed9ba3d2f886e7e4c9f"
+    },
+    {
+      "file": "v3_crossdataset_predictions.csv",
+      "rows": 228,
+      "sha256": "4ebaef253d49040e51006bec2037b0ab73f5c5f5029a01fafe300bbade9a1c0d"
+    },
+    {
+      "file": "coverage_summary_fc.csv",
+      "rows": 8,
+      "sha256": "45fcb67916bd37c71825ecc2632b1f38ec8d50763befcd91b8a17eeb391a5f44"
+    },
+    {
+      "file": "coverage_summary_ff.csv",
+      "rows": 8,
+      "sha256": "3b511f7f8c1be915634288ab159fb261f9803a7e3efff7f4498ff381debb151d"
+    },
+    {
+      "file": "v3_crossdataset_summary.csv",
+      "rows": 2,
+      "sha256": "81ecf291b865c64749a90392ed62480a1eea2c8eb7a325a86519ba510ace51cc"
+    },
+    {
+      "file": "seeds_predictions_intervals.csv",
+      "rows": 65220,
+      "sha256": "272e4137506be9f64a9995d578f6f8c161a129d6fafe2313872a8bad693d23d6"
+    },
+    {
+      "file": "seeds_coverage_by_seed.csv",
+      "rows": 1920,
+      "sha256": "f77edd4c3c9e7632b219ed423bdc09f9aa548a3e8419b71fecc94c74ac3cc1ec"
+    },
+    {
+      "file": "seeds_seed42_check.csv",
+      "rows": 64,
+      "sha256": "d7e98d8c0bc9d362fa95973f0914726c920461a137024d1675a3cffa4be43d08"
+    },
+    {
+      "file": "seeds_coverage_over_runs_by_base.csv",
+      "rows": 192,
+      "sha256": "fc56f1b15002c8795b8ce158ad583ebeb0e1d323b1c15bc22affe8945f63a4de"
+    },
+    {
+      "file": "seeds_coverage_over_runs.csv",
+      "rows": 64,
+      "sha256": "3eab9d3af6481a196f0d46e39d6142b5cb928d075207ca6da05f414fe4f44247"
+    }
+  ],
+  "written": [
+    {
+      "file": "coverage_headline.csv",
+      "rows": 64
+    },
+    {
+      "file": "coverage_by_seed.csv",
+      "rows": 1920
+    },
+    {
+      "file": "coverage_over_runs_by_base.csv",
+      "rows": 192
+    },
+    {
+      "file": "coverage_over_runs.csv",
+      "rows": 64
+    },
+    {
+      "file": "coverage_match.csv",
+      "rows": 47
+    }
+  ],
+  "claim_file": "coverage_claim.txt",
+  "incomplete_combinations": [],
+  "comparisons": 47,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

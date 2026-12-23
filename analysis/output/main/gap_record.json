@@ -1,0 +1,78 @@
+{
+  "script": "ml04_stats_gap.py",
+  "script_sha256": "9ba7557e0354e8827c0a5b1bc7be8ff4f8371e372ba53b72a7718235c3446289",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "targets": "['fc', 'ff']",
+    "k": "5",
+    "seeds": "['42-51']",
+    "n2n1": "0.25",
+    "algorithms": "",
+    "repeats_file": "repeats_cv_metrics.csv",
+    "skip_main": "False",
+    "r2_places": "3",
+    "err_places": "1"
+  },
+  "read": [
+    {
+      "file": "repeats_cv_metrics.csv",
+      "rows": 4000,
+      "sha256": "8a87dc2fed5faf771e891524fa1fc33c262c42f025716ab74c5ba1620d1a6351"
+    },
+    {
+      "file": "armA_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "626036af1724c64c2aa285c791d3afd40f6e251b5e30f8d2e7f767e26ae75645"
+    },
+    {
+      "file": "armB_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "a17fb59e9690bafc61255ca8141437ac02b887dec53ecb7da36d21c69190a789"
+    },
+    {
+      "file": "armA_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "0c5110aaeff1f7b7585a4c718e3078f2230095d02f44865efb394645b5c9a46a"
+    },
+    {
+      "file": "armB_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "f58f1edfb47c636a57ec17a0eb223525cf2f0635d6b104c7ab8305a4e10ad299"
+    },
+    {
+      "file": "figures/fig_optimism_gap_source.csv",
+      "rows": 20,
+      "sha256": "a272b2a510594b29ff17fdfea20e99e80b72e941070ee20176cfe82fbe657529"
+    }
+  ],
+  "written": [
+    {
+      "file": "gap_by_seed.csv",
+      "rows": 400
+    },
+    {
+      "file": "gap_over_repeats.csv",
+      "rows": 40
+    },
+    {
+      "file": "gap_main_run.csv",
+      "rows": 40
+    },
+    {
+      "file": "gap_match.csv",
+      "rows": 2
+    }
+  ],
+  "claim_file": "gap_claim.txt",
+  "incomplete_combinations": [],
+  "comparisons": 2,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

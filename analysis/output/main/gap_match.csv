@@ -1,0 +1,3 @@
+check,their_file,quantity,cells,cells_matching,largest_abs_difference,tolerance,rule,keys_only_recomputed,keys_only_in_their_file,keys_incomplete_here,verdict
+gap of the main run,figures/fig_optimism_gap_source.csv,gap_mass,20,20,0.000000000000000204,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+gap of the main run,figures/fig_optimism_gap_source.csv,gap_ratio,20,20,0.000000000000000246,0.000000001,absolute difference <= tolerance,0,0,0,MATCH

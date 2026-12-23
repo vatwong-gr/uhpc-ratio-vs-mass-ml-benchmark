@@ -1,0 +1,45 @@
+part,seed,target,split_mode,rows,folds,n_test_cells_equal,prediction_cells_equal_A_mass,prediction_cells_equal_B_ratio,verdict
+repeats,42,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,42,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,42,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,42,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,43,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,43,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,43,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,43,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,44,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,44,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,44,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,44,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,45,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,45,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,45,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,45,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,46,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,46,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,46,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,46,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,47,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,47,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,47,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,47,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,48,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,48,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,48,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,48,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,49,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,49,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,49,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,49,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,50,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,50,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,50,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,50,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,51,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,51,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+repeats,51,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+repeats,51,ff,random,316,5,100,50,50,the folds hold the same rows in both arms
+main run,main,fc,group,613,5,100,50,50,the folds hold the same rows in both arms
+main run,main,fc,random,613,5,100,50,50,the folds hold the same rows in both arms
+main run,main,ff,group,316,5,100,50,50,the folds hold the same rows in both arms
+main run,main,ff,random,316,5,100,50,50,the folds hold the same rows in both arms

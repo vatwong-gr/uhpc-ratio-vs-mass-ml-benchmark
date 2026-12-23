@@ -1,0 +1,7 @@
+check,their_file,quantity,cells,cells_matching,largest_abs_difference,tolerance,rule,keys_only_recomputed,keys_only_in_their_file,keys_incomplete_here,verdict
+flag of every record against the fit of its model,seeds_conformal_fits.csv,q_is_pooled_<band>,65220,65220,0,0,equal,0,0,0,MATCH
+per set and run,seeds_coverage_by_seed.csv,used_pooled_quantile,1920,1920,0,0,equal,0,0,0,MATCH
+"runs with a pooled row, per base",seeds_coverage_over_runs_by_base.csv,runs,192,192,0,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"runs with a pooled row, per base",seeds_coverage_over_runs_by_base.csv,runs_pooled_quantile,192,192,0,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+runs with a pooled row,seeds_coverage_over_runs.csv,runs,64,64,0,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+runs with a pooled row,seeds_coverage_over_runs.csv,runs_pooled_quantile,64,64,0,0.000000001,absolute difference <= tolerance,0,0,0,MATCH

@@ -1,0 +1,71 @@
+{
+  "script": "ml04_stats_ownq.py",
+  "script_sha256": "8a4cbfa18d2e6ad4d3f61d75fb58bdd076a4863b18d1d8454745fe82c7079e74",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "targets": "['fc', 'ff']",
+    "bases": "['CatBoost', 'XGBoost', 'ExtraTrees']",
+    "seeds": "['42-51']"
+  },
+  "read": [
+    {
+      "file": "seeds_predictions_intervals.csv",
+      "rows": 65220,
+      "sha256": "272e4137506be9f64a9995d578f6f8c161a129d6fafe2313872a8bad693d23d6"
+    },
+    {
+      "file": "seeds_conformal_fits.csv",
+      "rows": 720,
+      "sha256": "2ff77ad1f2bcac722bb2beb9565d6ea35ccb837b6f6c855e64de600605d072ed"
+    },
+    {
+      "file": "seeds_coverage_by_seed.csv",
+      "rows": 1920,
+      "sha256": "f77edd4c3c9e7632b219ed423bdc09f9aa548a3e8419b71fecc94c74ac3cc1ec"
+    },
+    {
+      "file": "seeds_coverage_over_runs_by_base.csv",
+      "rows": 192,
+      "sha256": "fc56f1b15002c8795b8ce158ad583ebeb0e1d323b1c15bc22affe8945f63a4de"
+    },
+    {
+      "file": "seeds_coverage_over_runs.csv",
+      "rows": 64,
+      "sha256": "3eab9d3af6481a196f0d46e39d6142b5cb928d075207ca6da05f414fe4f44247"
+    }
+  ],
+  "written": [
+    {
+      "file": "ownq_by_seed.csv",
+      "rows": 1920
+    },
+    {
+      "file": "ownq_fits_census.csv",
+      "rows": 72
+    },
+    {
+      "file": "ownq_over_seeds_by_base.csv",
+      "rows": 192
+    },
+    {
+      "file": "ownq_over_runs.csv",
+      "rows": 64
+    },
+    {
+      "file": "ownq_match.csv",
+      "rows": 6
+    }
+  ],
+  "claim_file": "ownq_claim.txt",
+  "incomplete_combinations": [],
+  "comparisons": 6,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

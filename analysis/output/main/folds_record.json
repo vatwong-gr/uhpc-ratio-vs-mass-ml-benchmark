@@ -1,0 +1,112 @@
+{
+  "script": "ml04_stats_folds.py",
+  "script_sha256": "923ee4dc162a166fc2f60ab5d1140749eb9499252e423a154fa04723d5ccb7cb",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "targets": "['fc', 'ff']",
+    "k": "5",
+    "seeds": "['42-51']",
+    "algorithms": "",
+    "repeats_file": "repeats_cv_metrics.csv",
+    "skip_main": "False",
+    "skip_repeats": "False",
+    "r2_places": "3",
+    "err_places": "1"
+  },
+  "read": [
+    {
+      "file": "armA_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "626036af1724c64c2aa285c791d3afd40f6e251b5e30f8d2e7f767e26ae75645"
+    },
+    {
+      "file": "armB_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "a17fb59e9690bafc61255ca8141437ac02b887dec53ecb7da36d21c69190a789"
+    },
+    {
+      "file": "armA_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "0c5110aaeff1f7b7585a4c718e3078f2230095d02f44865efb394645b5c9a46a"
+    },
+    {
+      "file": "armB_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "f58f1edfb47c636a57ec17a0eb223525cf2f0635d6b104c7ab8305a4e10ad299"
+    },
+    {
+      "file": "armA_cv_summary_fc.csv",
+      "rows": 20,
+      "sha256": "c87fc566682c1dea04c4ebbc1358d4c0090c090f5cce0004a0401f477b38ba94"
+    },
+    {
+      "file": "armB_cv_summary_fc.csv",
+      "rows": 20,
+      "sha256": "4e3782a1896a570d9a1429f901e00721eca04fe81b06a2bc3bd2e6864b3c7b1d"
+    },
+    {
+      "file": "representation_compare_fc.csv",
+      "rows": 10,
+      "sha256": "097b56e2fa15d258ba6c1eff2254f572ca1a6c4acc14fd9790e3743a726866aa"
+    },
+    {
+      "file": "armA_cv_summary_ff.csv",
+      "rows": 20,
+      "sha256": "e3b7b332463590ad2c0c589f43f641b96711c7fbe8071a6617cd3bab6d057eb5"
+    },
+    {
+      "file": "armB_cv_summary_ff.csv",
+      "rows": 20,
+      "sha256": "cf4757f9f1cbf2b12f01f4140336c3250a9faccc1eb61edf80187e880baf3a3a"
+    },
+    {
+      "file": "representation_compare_ff.csv",
+      "rows": 10,
+      "sha256": "ad412377a885ffb90294b0e7c18fced22b2d1c2699a03cfe8deb71caf14d67ec"
+    },
+    {
+      "file": "repeats_cv_metrics.csv",
+      "rows": 4000,
+      "sha256": "8a87dc2fed5faf771e891524fa1fc33c262c42f025716ab74c5ba1620d1a6351"
+    },
+    {
+      "file": "repeats_seed42_check.csv",
+      "rows": 40,
+      "sha256": "85c0af84a8ae2df67d72b53aaf7bc1a8234faf4f507ae15204b8420c40ddad8e"
+    }
+  ],
+  "written": [
+    {
+      "file": "folds_main_summary.csv",
+      "rows": 80
+    },
+    {
+      "file": "folds_main_arms.csv",
+      "rows": 20
+    },
+    {
+      "file": "folds_repeats_by_seed.csv",
+      "rows": 800
+    },
+    {
+      "file": "folds_repeats_over_repeats.csv",
+      "rows": 80
+    },
+    {
+      "file": "folds_match.csv",
+      "rows": 47
+    }
+  ],
+  "claim_file": "folds_claim.txt",
+  "incomplete_combinations": [],
+  "comparisons": 47,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

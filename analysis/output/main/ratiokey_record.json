@@ -1,0 +1,70 @@
+{
+  "script": "ml04_stats_ratiokey.py",
+  "script_sha256": "94d1bc59b027efae48b5f59c699fd96a57e0d0ee22d6331af58f483a55b09b6e",
+  "shared_module": "ml04_stats_common.py",
+  "shared_module_sha256": "3276d17bfd9df3e82ce58b5fcefe50a32d89ee9965c15b1f8b56cbddc104c9d8",
+  "label": "",
+  "options": {
+    "run": "runs/ml04_2026-12-13_TierA2_R1",
+    "out": "analysis/output/main",
+    "label": "",
+    "tol": "1e-9",
+    "targets": "['fc', 'ff']",
+    "k": "5",
+    "algorithms": "",
+    "r2_places": "3",
+    "err_places": "1"
+  },
+  "read": [
+    {
+      "file": "ratiokey_cv_metrics.csv",
+      "rows": 100,
+      "sha256": "d6d8cfc21062d38f18ba013deb8e55526ffb7d5b9ec6f39ab5cde17cffb8815e"
+    },
+    {
+      "file": "armB_cv_metrics_fc.csv",
+      "rows": 100,
+      "sha256": "a17fb59e9690bafc61255ca8141437ac02b887dec53ecb7da36d21c69190a789"
+    },
+    {
+      "file": "armB_cv_metrics_ff.csv",
+      "rows": 100,
+      "sha256": "f58f1edfb47c636a57ec17a0eb223525cf2f0635d6b104c7ab8305a4e10ad299"
+    },
+    {
+      "file": "ratiokey_fold_integrity.json",
+      "rows": 2,
+      "sha256": "83b404d61eee99856d05fd59f70f6df5d763df76ecf437a171d6dd43c01e7112"
+    },
+    {
+      "file": "armB_cv_summary_fc.csv",
+      "rows": 20,
+      "sha256": "4e3782a1896a570d9a1429f901e00721eca04fe81b06a2bc3bd2e6864b3c7b1d"
+    },
+    {
+      "file": "armB_cv_summary_ff.csv",
+      "rows": 20,
+      "sha256": "cf4757f9f1cbf2b12f01f4140336c3250a9faccc1eb61edf80187e880baf3a3a"
+    }
+  ],
+  "written": [
+    {
+      "file": "ratiokey_summary.csv",
+      "rows": 20
+    },
+    {
+      "file": "ratiokey_fold_integrity_counts.csv",
+      "rows": 36
+    },
+    {
+      "file": "ratiokey_match.csv",
+      "rows": 12
+    }
+  ],
+  "claim_file": "ratiokey_claim.txt",
+  "incomplete_combinations": [],
+  "comparisons": 12,
+  "comparisons_no_match": 0,
+  "comparisons_not_compared": 0,
+  "exit_status": 0
+}

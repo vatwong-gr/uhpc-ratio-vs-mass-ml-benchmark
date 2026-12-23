@@ -1,0 +1,13 @@
+check,their_file,quantity,cells,cells_matching,largest_abs_difference,tolerance,rule,keys_only_recomputed,keys_only_in_their_file,keys_incomplete_here,verdict
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,R2_mean,10,10,0.00000000000000008,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,R2_sd,10,10,0.00000000000000001958438277853629137509824560510248,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,RMSE_mean,10,10,0.0000000000000042,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,RMSE_sd,10,10,0.0000000000000003857356160244659657315487030260770,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,MAE_mean,10,10,0.0000000000000016,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, fc",armB_cv_summary_fc.csv,MAE_sd,10,10,0.0000000000000005493011189791250948311550461870639,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,R2_mean,10,10,0.00000000000000006,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,R2_sd,10,10,0.000000000000000014985797954555284225867362102497320,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,RMSE_mean,10,10,0.0000000000000009,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,RMSE_sd,10,10,0.00000000000000019892348556145781631012030307195155,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,MAE_mean,10,10,0.0000000000000004,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, Arm B, group split, ff",armB_cv_summary_ff.csv,MAE_sd,10,10,0.00000000000000014778303501317694141083454523668203,0.000000001,absolute difference <= tolerance,0,0,0,MATCH

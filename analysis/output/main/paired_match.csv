@@ -1,0 +1,7 @@
+check,their_file,quantity,cells,cells_matching,largest_abs_difference,tolerance,rule,keys_only_recomputed,keys_only_in_their_file,keys_incomplete_here,verdict
+fold tables the run compared = benchmark calls in the metrics file,run_config.json,ml04_repeats.pairing_check.fold_tables_compared,1,1,0,0,equal,0,0,0,MATCH
+identity: mean difference = mean of B_ratio - mean of A_mass,(own identity),mean_d_B_minus_A,120,120,0,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, group split, fc: mean paired R2 difference (B minus A)",representation_compare_fc.csv,R2_delta_BminusA,10,10,0.000000000000000217,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, group split, ff: mean paired R2 difference (B minus A)",representation_compare_ff.csv,R2_delta_BminusA,10,10,0.000000000000000176,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, group split: mean (B minus A) and fold SD of the paired R2 difference",figures/fig04_paired_difference_source.csv,delta_R2,20,20,0.000000000000000095,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
+"main run, group split: mean (B minus A) and fold SD of the paired R2 difference",figures/fig04_paired_difference_source.csv,delta_sd,20,20,0.000000000000000051424680469915675297099441254048336,0.000000001,absolute difference <= tolerance,0,0,0,MATCH
