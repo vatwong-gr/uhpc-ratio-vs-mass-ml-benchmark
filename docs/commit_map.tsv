@@ -1,0 +1,4 @@
+working_commit	public_commit	public_repository	role
+5651e123283db720e18dbbdfa0d057d4c7247d80	ac889c6fde7ccd2ed4c163ebe657cecb78fbd84b	this repository	code of record: the commit both runs were executed from (git.commit of the run records); the same files, restricted to those of this study
+f5f8c4b9f4c332901d5e87621a80beb27f1ed002	ad2e199da29a4074d4ac56d94f79336cf9319cff	https://github.com/vatwong-gr/uhpc-group-aware-ml-benchmark	parent of the code of record: the modules shared with the companion study
+a0e6fafa30ced17952924921d81c5db258d50410	7c178a909c81f48e301588f123e4d30b4ff6da02	https://github.com/vatwong-gr/uhpc-group-aware-ml-benchmark	commit of the companion's main run whose grids are read (part4_commit of the run records)
