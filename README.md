@@ -1,5 +1,7 @@
 # Mixture representation in machine-learning prediction of ultra-high-performance concrete strength: a leakage-aware ratio-versus-mass benchmark with conformal uncertainty
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578407.svg)](https://doi.org/10.5281/zenodo.25578407)
+
 This repository holds the analysis code, the fold assignments, the shareable inputs and the archived run outputs of the article
 
 > D. Melwani, K. Chaimoon, K. Lathong, V. Greepala, "Mixture representation in machine-learning prediction of ultra-high-performance concrete strength: a leakage-aware ratio-versus-mass benchmark with conformal uncertainty", *Results in Engineering*, submitted.
@@ -155,7 +157,17 @@ The modules shared with the companion study are those of the parent of that work
 
 ## Cite
 
-Please cite the article given at the top of this page.
+Please cite the article and the software archive.
+
+The article:
+
+> D. Melwani, K. Chaimoon, K. Lathong, V. Greepala, "Mixture representation in machine-learning prediction of ultra-high-performance concrete strength: a leakage-aware ratio-versus-mass benchmark with conformal uncertainty", *Results in Engineering*, submitted.
+
+The software archive:
+
+> Melwani D., Chaimoon K., Lathong K., Greepala V. Code and run records for "Mixture representation in machine-learning prediction of ultra-high-performance concrete strength: a leakage-aware ratio-versus-mass benchmark with conformal uncertainty" (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25578408
+
+All versions: https://doi.org/10.5281/zenodo.25578407
 
 ## Licence
 
